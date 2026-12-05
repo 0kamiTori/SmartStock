@@ -458,3 +458,23 @@ Decisión según la regla:
 - La URL pública no tiene autenticación.
 
 **Siguiente paso.** Seguir `DESPLIEGUE.md`, comprobar ambas URL y anotarlas en el guion de sustentación.
+
+## Entrada 10 — 05/12/2026 — Versión 0.1.6: dominio principal de Vercel y verificación en la nube
+
+**Problema.** En Vercel, el dominio principal del proyecto (`smart-stock-teto14.vercel.app`) respondía 403 «Host no permitido». Vercel no lo publica en `VERCEL_URL`, `VERCEL_BRANCH_URL` ni `VERCEL_PROJECT_PRODUCTION_URL`; el alias de rama sí funcionaba.
+
+**Archivos afectados.** `app.py`: con `VERCEL=1` se acepta el dominio de la petición, porque Vercel solo entrega a la función los dominios asignados al proyecto. Los POST siguen exigiendo que el origen sea el mismo dominio. Fuera de Vercel no cambia nada. La versión 0.1.5 queda en el historial de git.
+
+**Pruebas ejecutadas.**
+- `tests.py` 16/16 y `tests_consistencia.py` 3/3.
+- Con `VERCEL=1`: dominio principal aceptado; origen del mismo dominio aceptado; origen ajeno rechazado. Sin `VERCEL`: el mismo dominio se rechaza, como antes.
+- **Render** (`https://smartstock-ai-tvbw.onrender.com`), con la base en Neon:
+  - 12 productos, último dato 03/12/2026;
+  - el pronóstico funciona;
+  - seguimiento: mean_28 13,9, Ridge 17,9, árbol 20,7, bosque 15,3;
+  - importación bloqueada (403) y origen ajeno rechazado (403).
+  - La prueba dejó una ejecución (n.º 1) en el historial compartido.
+
+**Limitaciones.** Vercel se verifica tras este despliegue. La URL pública no tiene autenticación.
+
+**Siguiente paso.** Comprobar la URL de Vercel y que el historial se comparte con Render.

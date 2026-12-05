@@ -16,16 +16,21 @@ def public_hosts():
     names+=[os.environ.get(k,'') for k in ('RENDER_EXTERNAL_HOSTNAME','VERCEL_URL','VERCEL_BRANCH_URL','VERCEL_PROJECT_PRODUCTION_URL')]
     return {n.strip().lower() for n in names if n.strip()}
 
+def on_vercel():
+    # Vercel solo entrega a la función peticiones de dominios asignados al proyecto (incluidos sus alias).
+    return os.environ.get('VERCEL')=='1'
+
 def host_ok(host,port):
     # Defensa contra DNS rebinding: equipo local o dominios públicos declarados.
     host=(host or '').lower()
+    if on_vercel() and host:return True
     return host in (f'127.0.0.1:{port}',f'localhost:{port}') or host.split(':')[0] in public_hosts()
 
 def origin_ok(origin,host,port):
     # Defensa CSRF: el Origin, si viene, debe ser el mismo sitio.
     if not origin:return True
     if origin in (f'http://127.0.0.1:{port}',f'http://localhost:{port}'):return True
-    return (host or '').lower().split(':')[0] in public_hosts() and origin.lower()==f'https://{host.lower()}'
+    return ((host or '').lower().split(':')[0] in public_hosts() or on_vercel()) and origin.lower()==f'https://{(host or "").lower()}'
 
 def handle(store,method,path,headers,read_body,port):
     """Atiende una petición y devuelve (estado, tipo, bytes). Común al servidor local y a WSGI."""

@@ -1,5 +1,9 @@
 # Registro de desarrollo
 
+## 0.1.6 · 05/12/2026 — Vercel acepta el dominio principal del proyecto
+
+- `app.py`: con `VERCEL=1` se acepta el dominio de la petición; los POST siguen exigiendo el mismo origen.
+
 ## 0.1.5 · 05/12/2026 — despliegue en Render y Vercel con base en Neon
 
 - `core.py`: base PostgreSQL opcional (`DATABASE_URL`); sin ella, SQLite como antes. Siembra opcional de la demostración (`SMARTSTOCK_SEED_DEMO`).
