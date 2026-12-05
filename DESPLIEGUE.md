@@ -1,5 +1,7 @@
 # Despliegue en la nube: Render, Vercel y Neon (versión 0.1.5)
 
+*Grupo D192P · Integrantes: Julian Hernando Perez Villamizar, John Eduardo Ortiz Castellanos y Juan David Paredes Cubides*
+
 La app sigue funcionando en local igual que antes (`python app.py`, SQLite en `runtime/`). Para la nube se añadió:
 
 | Pieza | Para qué |

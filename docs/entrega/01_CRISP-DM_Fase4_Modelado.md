@@ -1,5 +1,7 @@
 # CRISP-DM · Fase 4: Modelado
 
+*Grupo D192P · Integrantes: Julian Hernando Perez Villamizar, John Eduardo Ortiz Castellanos y Juan David Paredes Cubides · Versión del proyecto 0.3.0 · 05/12/2026*
+
 ## 1. Propósito y alcance
 
 Esta fase construye y ajusta los modelos que estiman las **ventas registradas diarias** de cada producto (SKU) y, a partir de ellas, el **consumo durante el plazo de reposición**, que es lo que usa la sugerencia de pedido de la aplicación.
@@ -114,3 +116,21 @@ Se usan dos protocolos de pronóstico, porque responden preguntas distintas:
 | Modelos | `models/ridge.json`, `models/decision_tree.json`, `models/random_forest.json` |
 | Métricas | `data/metrics.json` |
 | Pruebas de paridad | `tests_consistencia.py` |
+| Reproducción del entrenamiento | `training/reproduccion_2026-12-05/` (`resultado_comparacion.json`) |
+
+## 10. Reproducción del entrenamiento (05/12/2026)
+
+**Qué se hizo.** Se copiaron el script `entrenar_experimento_03.py`, los datos preparados y el protocolo congelado a una carpeta aparte, y se ejecutó el entrenamiento desde cero (unos 8 segundos), sin tocar los modelos activos de `models/`. Después, `comparar_con_activos.py` comparó lo producido con lo que usa la aplicación.
+
+**Resultado medido.**
+
+| Comprobación | Resultado |
+|---|---|
+| Árbol de regresión (corte 3) | Idéntico byte a byte: mismo SHA-256 que `models/decision_tree.json` |
+| Bosque aleatorio (corte 3, 80 árboles) | Idéntico byte a byte: mismo SHA-256 que `models/random_forest.json` |
+| MAE y RMSE diarios de validación | Iguales en todos los decimales (bosque 4,8704; Ridge 4,9128; árbol 5,3416; promedio 28 días 5,2260) |
+| MAE del consumo en plazo | Iguales (promedio 28 días 11,2550; Ridge 12,4179; bosque 14,5127; árbol 19,4788) |
+
+**Qué significa.** Cualquiera con el repositorio puede volver a entrenar y obtener exactamente los mismos modelos: la semilla, los datos y el procedimiento están fijados. **No es un nuevo resultado de desempeño**: solo demuestra que el resultado publicado es reproducible. No se reentrenó para cambiar modelos.
+
+**Limitación que sigue abierta.** `training/entrenar_primer_modelo.py`, ejecutado completo, todavía necesita `predicciones_validacion_baselines.csv`, que no está en la entrega. El experimento 03, que es el que produce los modelos activos, sí se reproduce completo.

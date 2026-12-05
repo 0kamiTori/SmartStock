@@ -1,5 +1,7 @@
 # Desarrollo según CRISP-DM
 
+*Grupo D192P · Integrantes: Julian Hernando Perez Villamizar, John Eduardo Ortiz Castellanos y Juan David Paredes Cubides*
+
 ## 1. Comprensión del negocio
 Objetivo confirmado: anticipar ventas y consumo de inventario para apoyar reposición y escenarios de agotamiento. Unidad de decisión: SKU por almacén. Usuario del prototipo: encargado de inventario. El almacén único es un supuesto de las fuentes existentes.
 Requisitos: cargar historia válida, consultar stock por fecha, comparar métodos, estimar consumo en plazo, generar sugerencias revisables y conservar evidencia. No se ejecutan órdenes de compra.

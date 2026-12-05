@@ -100,3 +100,10 @@ Los ajustes no cambian el histórico de ventas ni los modelos. No hay autenticac
 - **Respaldo:** botón "Descargar respaldo" (aprobador) o `python respaldo.py exportar archivo.json --con-usuarios`; `verificar` comprueba las huellas; `restaurar archivo.json DESTINO` lo carga en una base vacía (carpeta nueva o URL PostgreSQL). Prueba con los datos de Neon: `docs/evidencias/prueba_restauracion_2026-12-05.json`. Neon ofrece además restauración a un instante pasado.
 - **Reproducción del entrenamiento:** `training/reproduccion_2026-12-05/` (modelos idénticos byte a byte a `models/`).
 - Pruebas: `tests.py` (16), `tests_consistencia.py` (3), `tests_almacenes.py` (14), `tests_seguridad.py` (10).
+
+## Documentación y sustentación
+
+- Informes CRISP-DM (01–03) y cascada (04–06): `docs/entrega/` (.md y .docx).
+- Capturas de la interfaz: `docs/capturas/`.
+- Guion para los tres integrantes: `docs/GUION_SUSTENTACION.md`.
+- Material de sustentación: `docs/sustentacion/` (qué exponer, preguntas probables y qué estudiar).

@@ -1,5 +1,7 @@
 # SmartStock AI — informe de continuidad y cambios
 
+*Grupo D192P · Integrantes: Julian Hernando Perez Villamizar, John Eduardo Ortiz Castellanos y Juan David Paredes Cubides*
+
 Base: entrega 0.1.0 (30/11/2026), recibida en `SmartStock_AI_Contexto_Claude.zip`. Alcance: predicción de ventas registradas, consumo y apoyo a la reposición. Sin escaneo exterior, inspección visual, flotas ni conductores.
 
 Convención: **hecho verificado** = lo ejecuté o medí; **antecedente** = lo afirma la documentación recibida y no lo he repetido; **pendiente** = no verificado.
@@ -554,3 +556,44 @@ Decisión según la regla:
 - La cadena de huellas detecta alteraciones, pero no impide que quien controle la base la recalcule entera.
 
 **Siguiente paso.** Publicar la 0.3.0, verificar el acceso en Render y Vercel, y actualizar los informes de entrega, el guion y el ZIP.
+
+## Entrada 13 — 05/12/2026 — Documentación 0.3.0, guion para tres integrantes y material de sustentación
+
+**Problema.** Los informes de entrega (01–06) y el guion describían la versión 0.1.4: una app local, sin nube, sin auditorías y sin acceso por roles. El usuario pidió:
+- actualizar los documentos y el guion;
+- un guion repartido entre los tres integrantes;
+- agregar sus nombres a la documentación;
+- dos ZIP, uno con la documentación (CRISP-DM y cascada, con la parte visual) y otro con el material de sustentación (qué exponer, preguntas probables y qué estudiar).
+
+**Archivos afectados.**
+- Reescritos: `docs/entrega/03` a `06` (.md y .docx) y `docs/GUION_SUSTENTACION.md`.
+- Ampliados: `docs/entrega/01` (sección 10, reproducción) y `02` (reproducibilidad y decisión).
+- Nuevos:
+  - `docs/sustentacion/S1_Que_exponer`, `S2_Preguntas_probables_del_profesor` y `S3_Que_estudiar` (.md y .docx);
+  - `docs/sustentacion/GUION_SUSTENTACION.docx`;
+  - `docs/capturas/` (7 capturas).
+- Línea de integrantes añadida en `CRISP_DM.md`, `INFORME_CAMBIOS.md`, `CAMBIOS.md`, `DESPLIEGUE.md` y `API.md`.
+- Versión anterior de los informes y el guion: etiqueta `v0.2.0`.
+
+**Solución.**
+- Los informes reflejan:
+  - el despliegue en Render, Vercel y Neon;
+  - el módulo de almacenes;
+  - el acceso con roles y el respaldo probado;
+  - la reproducción del entrenamiento;
+  - las 43 pruebas.
+- El informe 04 incluye las capturas de la interfaz. El guion reparte 15 minutos en tres bloques: Julian (negocio, datos y metodología), John (modelado y evaluación) y Juan David (aplicación con demostración).
+- Integrantes: Julian Hernando Perez Villamizar, John Eduardo Ortiz Castellanos y Juan David Paredes Cubides. Se mantuvo la grafía "Paredes" que ya usaban el README y la interfaz.
+
+**Efecto esperado.** La documentación coincide con lo que está desplegado. No cambia el código, los modelos, los pesos, la política de reposición ni el alcance.
+
+**Pruebas ejecutadas y resultados medidos.**
+- Los 10 .docx se abren con python-docx: contienen los tres nombres y la versión 0.3.0, sin marcas Markdown sueltas, y el informe 04 tiene sus 7 imágenes.
+- Se exportaron a PDF con Word y se revisaron visualmente el informe 04 y el guion: se corrigió un ">" suelto en las citas.
+- Todas las cifras del guion y de las preguntas salen de los informes, de `data/metrics.json` y de las evidencias.
+
+**Limitaciones.**
+- La presentación `docs/SmartStock_AI_Modelado_Inventario_v0.1.4.pptx` no se actualizó: sigue describiendo la 0.1.4.
+- Las contraseñas de la nube no figuran en ningún documento: se entregaron por el chat.
+
+**Siguiente paso.** Ensayar el guion con la app en la nube; cambiar las contraseñas y la clave de Neon después de la sustentación.

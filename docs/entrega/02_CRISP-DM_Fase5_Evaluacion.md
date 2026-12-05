@@ -1,5 +1,7 @@
 # CRISP-DM · Fase 5: Evaluación
 
+*Grupo D192P · Integrantes: Julian Hernando Perez Villamizar, John Eduardo Ortiz Castellanos y Juan David Paredes Cubides · Versión del proyecto 0.3.0 · 05/12/2026*
+
 ## 1. Propósito
 
 Esta fase comprueba si los modelos y la política de pedido cumplen el **objetivo de negocio**, revisa la calidad del proceso seguido y decide los próximos pasos.
@@ -105,11 +107,11 @@ Con 55 días sintéticos posteriores al 09/10/2026, la aplicación midió el err
 - El supuesto propio de llegada en L+1 penalizaba los stocks de seguridad bajos. Se corrigió con el dato del usuario en la fase 8.
 - La fase 10 mostró que los ajustes finos estaban sobreajustados a las réplicas de selección. La confirmación lo detectó.
 
-**Problemas abiertos:** `training/entrenar_primer_modelo.py` no puede ejecutarse completo porque falta un archivo de entrada (`predicciones_validacion_baselines.csv`). Las métricas sí se reproducen desde los modelos guardados.
+**Reproducibilidad (actualizado el 05/12/2026):** el entrenamiento de los modelos activos (experimento 03) se volvió a ejecutar en una carpeta aparte y produjo modelos idénticos byte a byte y las mismas métricas (ver informe de la fase 4, sección 10). Sigue abierto un detalle menor: `training/entrenar_primer_modelo.py` completo necesita `predicciones_validacion_baselines.csv`, que no está en la entrega.
 
 ## 6. Decisión y próximos pasos
 
-- **Decisión:** desplegar como **aplicación local de demostración**, con el promedio de 28 días para reponer y el stock de seguridad × 1,25. **No apto para producción** sin validación con datos reales.
+- **Decisión:** desplegar como **aplicación de demostración académica** (local y en la nube: Render y Vercel con base Neon, desde 0.1.5), con el promedio de 28 días para reponer y el stock de seguridad × 1,25. Los modelos y la política no cambiaron en las versiones 0.2.0 (almacenes y auditorías) ni 0.3.0 (acceso con roles y respaldo). **No apto para producción** sin validación con datos reales.
 - **Próximos pasos:**
   1. Importar ventas reales y usar el seguimiento como evaluación independiente.
   2. Reentrenar con protocolo tras 8 a 12 semanas de datos reales.

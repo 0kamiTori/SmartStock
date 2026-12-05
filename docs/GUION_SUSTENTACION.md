@@ -1,107 +1,158 @@
-# Guion de sustentación — SmartStock AI (versión 0.1.4)
+# Guion de sustentación — SmartStock AI (versión 0.3.0)
 
-Duración sugerida: 12–15 minutos de exposición + preguntas. Todo lo que se muestra corre en el equipo local.
+*Grupo D192P · Julian Hernando Perez Villamizar · John Eduardo Ortiz Castellanos · Juan David Paredes Cubides · 05/12/2026*
 
-## 0. Preparación (antes de entrar)
+**Duración:** unos 15 minutos de exposición, más las preguntas. Cada integrante tiene un bloque de unos 5 minutos.
 
-1. Abrir una terminal en `C:\DesarrolloEmpresariales\SmartStock_AI_Inventario` y ejecutar:
+| Bloque | Quién | Tiempo | Tema |
+|---|---|---|---|
+| 1 | **Julian Hernando Perez Villamizar** | 0:00–4:30 | Problema, alcance, metodología y datos (CRISP-DM fases 1–3) |
+| 2 | **John Eduardo Ortiz Castellanos** | 4:30–9:30 | Modelado, evaluación y política de reposición (CRISP-DM fases 4–5) |
+| 3 | **Juan David Paredes Cubides** | 9:30–15:00 | La aplicación: desarrollo, pruebas y despliegue (cascada y CRISP-DM fase 6), con demostración en vivo |
+| Cierre | Julian | 15:00–15:30 | Conclusiones y limitaciones |
+
+## 0. Preparación (30 minutos antes)
+
+1. **Despertar Render:** abrir https://smartstock-ai-tvbw.onrender.com. El plan gratuito se duerme y la primera carga tarda cerca de un minuto.
+2. Abrir también https://smart-stock-teto14.vercel.app, por si Render falla.
+3. Tener a mano las cuatro cuentas de la nube, entregadas por el chat y **no** escritas en ningún archivo:
+
+   | Usuario | Rol |
+   |---|---|
+   | `jurado` | consulta |
+   | `auditor` | auditor |
+   | `aprobador` | aprobador |
+   | `supervisor` | aprobador (segundo aprobador, para mostrar la separación de funciones) |
+
+4. **Plan B local**, si no hay internet:
    ```
-   .venv\Scripts\python tests.py
-   .venv\Scripts\python tests_consistencia.py
+   set SMARTSTOCK_DEMO_USERS=1
    .venv\Scripts\python app.py
    ```
-   Deben pasar 16 + 3 pruebas. Dejar abierta http://127.0.0.1:8765.
-2. Tener a mano `INFORME_CAMBIOS.md` (entradas 0 a 8) y `CRISP_DM.md`.
-3. Si la base se ensució con pruebas, se puede volver al estado de demostración: detener la app, borrar `runtime/inventario.sqlite3` (al arrancar, la app la recrea con los datos base hasta el 09/10/2026) e importar desde la pantalla `data/demo/ventas_sinteticas_2026-10-10_a_2026-12-03.csv`.
+   Luego abrir http://127.0.0.1:8765 con los usuarios de demostración (`consulta`, `auditor`, `aprobador`; contraseñas en `auth.py`).
+5. Probar antes: `tests.py`, `tests_consistencia.py`, `tests_almacenes.py` y `tests_seguridad.py`. Deben pasar 43 de 43.
+6. Tener abiertos `docs/capturas/`, por si falla la red, y `docs/evidencias/prueba_restauracion_2026-12-05.json`.
 
-## 1. Problema y alcance (1–2 min)
+## Bloque 1 — Julian Hernando Perez Villamizar (≈ 4,5 min)
 
-**Qué decir.** "SmartStock AI pronostica ventas registradas y consumo de inventario por producto y sugiere cuánto pedir. El encargado de inventario revisa la sugerencia; la app no envía compras." El alcance vigente es predicción de ventas, consumo y apoyo a la reposición: no hay escaneo exterior, inspección visual, flotas ni seguimiento de conductores.
+### 1.1 Presentación y problema (1 min)
 
-**Aclarar desde el inicio:** los datos son sintéticos. El trabajo demuestra un procedimiento completo y verificable, no un beneficio empresarial medido.
+> "Buenos días. Somos el grupo D192P: John Eduardo Ortiz Castellanos, Juan David Paredes Cubides y yo, Julian Hernando Perez Villamizar. Presentamos **SmartStock AI**, una aplicación que pronostica las ventas registradas y el consumo de inventario de cada producto, sugiere cuánto pedir al proveedor y, además, permite auditar el inventario de almacenes."
+>
+> "El problema que atacamos es el de un encargado de inventario que tiene que decidir cuánto pedir sin quedarse sin producto y sin llenar la bodega. La app **no** compra sola: sugiere, y una persona decide."
 
-## 2. Metodología CRISP-DM (2 min)
+### 1.2 Alcance (1 min)
 
-Recorrer las seis fases con una frase cada una (ver `CRISP_DM.md`):
-- **Negocio:** objetivo de 90 % de servicio por producto, pedidos cada 3–5 días, llegada el día del plazo (datos acordados).
-- **Datos:** 12 productos, 150 días (13/05 a 09/10/2026).
-- **Preparación:** rezagos, medias móviles y calendario; solo historia anterior al día pronosticado.
-- **Modelado:** referencia de promedio de 28 días, Ridge, árbol de regresión y bosque aleatorio.
-- **Evaluación:** protocolo fijado antes de ver datos, con huella SHA-256 (fases 6 a 10).
-- **Despliegue:** app local con seguimiento del error.
+- **Sí incluye:**
+  - predicción de ventas registradas y de consumo;
+  - apoyo a la reposición;
+  - control y auditoría de **almacenes ficticios**.
+- **No incluye:** escaneo exterior, inspección visual, flotas ni seguimiento de conductores. Se excluyeron a propósito.
+- **Advertencia desde el principio:** los datos son **sintéticos**. Lo que demostramos es un procedimiento completo y verificable, no un beneficio económico medido.
 
-## 3. Demostración en vivo (5–6 min)
+### 1.3 Metodología (1 min)
 
-| Paso | Qué hacer en pantalla | Qué decir |
+> "Usamos dos metodologías que se complementan. **CRISP-DM** para el módulo de inteligencia artificial: negocio, datos, preparación, modelado, evaluación y despliegue. Y **cascada** para la aplicación: requisitos, diseño, desarrollo, pruebas y despliegue. Cada fase deja un informe; hay seis en total."
+
+### 1.4 Negocio y datos (1,5 min)
+
+- **Objetivo acordado:** 90 % de tasa de servicio **en cada producto** (unidades vendidas / unidades pedidas por los clientes). Pedidos al proveedor cada 3 a 5 días. El pedido llega el día del plazo.
+- **Datos:**
+  - 12 productos y 150 días (13/05 a 09/10/2026);
+  - 1.997 movimientos;
+  - un catálogo con costo y stock de seguridad, y los plazos de los proveedores.
+- **Preparación:**
+  - rezagos de 1, 7, 14 y 28 días;
+  - medias de 7 y 28 días;
+  - frecuencia de venta y calendario.
+
+  Solo se usa historia **anterior** al día que se pronostica, para que el modelo no "vea el futuro".
+- **Matiz importante:** cuando un producto se agota, la venta registrada es menor que la demanda real. Se llama *venta censurada*, y la tratamos aparte.
+
+> "Ahora John explica qué modelos construimos y cómo los evaluamos."
+
+## Bloque 2 — John Eduardo Ortiz Castellanos (≈ 5 min)
+
+### 2.1 Modelos (1,5 min)
+
+> "Comparamos cuatro métodos. La referencia es el **promedio de los últimos 28 días**. Contra ella probamos tres modelos aprendidos: **Ridge**, una regresión lineal con penalización; un **árbol de regresión**; y un **bosque aleatorio** de 80 árboles."
+
+- Pronostican 30 días de forma **recursiva**: la predicción de hoy alimenta los rezagos de mañana.
+- Los modelos se guardan en JSON con su huella SHA-256 y se ejecutan sin scikit-learn.
+- **Reproducibilidad (dato nuevo):** volvimos a entrenar desde cero en una carpeta aparte. El árbol y el bosque salieron **idénticos byte a byte**, con el mismo SHA-256, y todas las métricas coinciden en todos los decimales.
+
+### 2.2 Resultado clave (1,5 min)
+
+> "El bosque es el más preciso **día a día**, con un MAE de 4,87 unidades. Pero para reponer no importa el día a día: importa cuánto se consume **durante el plazo** del proveedor. En esa métrica gana el promedio de 28 días: 11,26 frente a 14,51 del bosque."
+
+- Se debe a que los modelos recursivos acumulan su propio error.
+- La regla de decisión se fijó **antes** de ver los resultados: exigía mejorar al menos 5 %, con evidencia estadística, y ningún modelo la cumplió.
+- **Por eso la app recomienda el promedio de 28 días para reponer.** Los otros métodos siguen disponibles para comparar.
+
+### 2.3 Evaluación con datos nuevos y política (2 min)
+
+1. **Fase 6:** en un período sintético nuevo (3 escenarios × 30 réplicas), ningún modelo superó al promedio.
+2. **Fase 7:** el **stock de seguridad** pesa más que el método de pronóstico en el servicio logrado.
+3. **Fases 8–9:** con pedidos cada 3 a 5 días, hace falta **1,25 × el stock de seguridad** del catálogo para que **cada** producto llegue al 90 %. Se confirmó con semillas nuevas: el mínimo por producto fue 96 % y, en la segunda confirmación, 95,3 %.
+4. **Fase 10:** tres mejoras parecían ahorrar entre 15 % y 40 % de inventario. Con datos nuevos, SKU-1007 bajó a 87,8 %. **No se adoptaron.** Así controlamos el sobreajuste.
+
+> "El test original ya se había usado una vez y no lo reutilizamos para elegir modelos. Juan David les muestra ahora la aplicación funcionando."
+
+## Bloque 3 — Juan David Paredes Cubides (≈ 5,5 min, con demostración)
+
+### 3.1 Arquitectura y despliegue (1 min)
+
+> "La aplicación está escrita en Python, con el servidor de la biblioteca estándar, y tiene cinco módulos: `core` para los pronósticos, `almacenes` para las auditorías, `auth` para el acceso, `respaldo` para las copias de seguridad, y `app` para las rutas. Está publicada en **Render** y en **Vercel**, y las dos usan la misma base PostgreSQL en **Neon**. Cada cambio en GitHub se publica solo en ambas."
+
+### 3.2 Demostración en vivo (3,5 min)
+
+| Paso | En pantalla | Qué decir |
 |---|---|---|
-| 1 | Mostrar el aviso superior y la lista de productos (stock al 03/12/2026) | "La base llega al 03/12 porque importamos 55 días sintéticos de demostración." |
-| 2 | **Pronóstico:** SKU-1010, promedio de 28 días, recepciones 0 → Generar | Leer la línea: consumo en plazo, stock de seguridad 1,25 × catálogo, pedido sugerido. Mostrar las barras de 30 días. |
-| 3 | Repetir con **Bosque aleatorio** | "Los métodos aprendidos captan el patrón semanal; el promedio es una línea plana por diseño." |
-| 4 | Poner 100 en recepciones pendientes → Generar | "El pedido baja: la fórmula descuenta lo que ya viene en camino." |
-| 5 | **Seguimiento → Calcular seguimiento** | "Cada 7 días desde el 09/10 cada método pronosticó con la historia disponible y lo comparamos con lo vendido. El promedio de 28 días tiene el menor error (13,9 unidades, WAPE 14,6 %); el bosque queda cerca (15,3)." Abrir el detalle por producto. |
-| 6 | **Historial** | "Cada escenario queda guardado con sus recepciones y su stock de seguridad; se exporta a CSV." |
-| 7 | (Opcional) **Resultados de validación** | Métricas históricas del ajuste original (11/08 a 09/09/2026). |
+| 1 | Abrir Render: aparece **Iniciar sesión** | "Desde la versión 0.3.0 nada se ve sin iniciar sesión. Hay tres roles: consulta, auditor y aprobador." |
+| 2 | Entrar como `jurado` (consulta). Producto SKU-1010, promedio de 28 días → **Generar** | Leer el consumo en plazo, "stock de seguridad 193,75 (1,25 × 155)" y el pedido sugerido. "La sugerencia requiere revisión humana." |
+| 3 | Cambiar a **Bosque aleatorio** y poner 100 en recepciones pendientes | "El patrón semanal cambia y el pedido baja: se descuenta lo que ya viene en camino." |
+| 4 | **Calcular seguimiento** | "Con los 55 días posteriores, el promedio tiene el menor error en plazo: 13,9 unidades (WAPE 14,6 %)." |
+| 5 | Pestaña **Almacenes y auditoría**: señalar que no aparece el formulario de auditoría | "La cuenta de consulta no puede auditar; el servidor también lo bloquea, con un 403." |
+| 6 | Cerrar sesión y entrar como `auditor`. Nueva auditoría en Girón, clase A, a ciegas → **Simular conteo** | "Conteo cíclico: los productos A se cuentan cada 30 días. A ciegas, el auditor no ve la cantidad del sistema, para no sesgarse." |
+| 7 | Mostrar que el auditor no tiene el botón de cerrar | "Separación de funciones: quien cuenta no aprueba." |
+| 8 | Entrar como `aprobador` **en Vercel**, abrir la misma auditoría y cerrarla con ajustes | "Es la misma base: lo creado en Render se cierra en Vercel. Se calcula el **IRA**, la exactitud del inventario, y los ajustes quedan en el kárdex." |
+| 9 | **Verificar integridad** | "Cada cierre lleva una huella SHA-256 encadenada con la anterior. Si alguien cambia un número, la cadena se rompe." |
+| 10 | **Seguridad y respaldo** → ver accesos | "Queda el registro de accesos. El respaldo se probó restaurando los datos reales de Neon en dos bases vacías, y el resultado fue idéntico." |
 
-Si algo falla en vivo: el mismo flujo está cubierto por las pruebas automáticas (paso 0).
+### 3.3 Pruebas (1 min)
 
-## 4. Resultados de la evaluación (3 min)
+- **43 pruebas automáticas** en 4 suites, todas aprobadas:
+  - funcionales (16);
+  - de consistencia con el entrenamiento (3);
+  - de almacenes (14);
+  - de seguridad y respaldo (10).
+- Además, verificación en la nube y con PostgreSQL.
+- **Un defecto real encontrado por las pruebas:** los intentos fallidos no se contaban porque la transacción se deshacía. Se corrigió antes de publicar.
 
-Una idea por fase:
-1. **Fase 6.** En un período sintético nuevo, ningún modelo aprendido supera al promedio de 28 días en consumo durante el plazo. Por eso se mantiene para reponer.
-2. **Fase 7.** El tamaño del stock de seguridad pesa más que el método de pronóstico.
-3. **Fases 8–9.** Con pedidos cada 3–5 días, la fórmula necesita 1,25 × el stock de seguridad del catálogo para que **cada** producto llegue al 90 %. Se confirmó con datos nuevos: mínimo 96 %. Se aplicó en la app con aprobación y se conservó la versión anterior.
-4. **Fase 10.** Tres mejoras parecían ahorrar entre 15 % y 40 % de inventario, pero al comprobarlas con datos nuevos dejaron productos por debajo del 90 %. **No se adoptaron.** Ejemplo de control del sobreajuste.
+> "Le devuelvo la palabra a Julian para cerrar."
 
-## 5. Limitaciones y trabajo futuro (1–2 min)
+## Cierre — Julian (≈ 30 s)
 
-- Datos sintéticos, siempre del mismo generador: valida el procedimiento, no el desempeño real.
-- Faltan los costos reales de faltante y de mantener inventario.
-- Un único 1,25 para todos los productos sobreprotege a los de mucha venta.
-- Futuro:
-  - Importar ventas reales y usar la sección de seguimiento como evaluación independiente.
-  - Reentrenar con protocolo tras 8–12 semanas de datos reales.
-  - Volver a probar la fórmula "plazo + días hasta el próximo pedido" con un protocolo nuevo.
-  - Para un piloto: autenticación, HTTPS y respaldos.
+> "En resumen:
+> - un procedimiento completo, de los datos a una aplicación en la nube con acceso por roles, auditoría y respaldo;
+> - decisiones tomadas con reglas fijadas antes de ver los resultados;
+> - entrenamiento reproducible.
+>
+> Las limitaciones: los datos son sintéticos y no medimos ningún beneficio económico. El siguiente paso es un piloto con ventas reales. Muchas gracias; quedamos atentos a sus preguntas."
 
-## 6. Preguntas probables del jurado y respuestas
+## Reparto de preguntas
 
-**¿Los datos son reales?**
-No. La base inicial y los 55 días de demostración son sintéticos. El generador se calibró solo con el período de diseño (hasta 09/09/2026), así que no ve el período de prueba. Lo que se demuestra es el procedimiento; con datos reales se repite tal cual.
+| Tema de la pregunta | Responde primero | Apoya |
+|---|---|---|
+| Negocio, alcance, datos, CRISP-DM, ética, limitaciones | Julian | John |
+| Modelos, métricas, sobreajuste, 1,25, reproducibilidad | John | Julian |
+| Aplicación, arquitectura, seguridad, auditorías, nube, pruebas, cascada | Juan David | John |
 
-**Si el bosque aleatorio tiene menor error diario, ¿por qué se usa el promedio de 28 días para reponer?**
-Para reponer importa el consumo acumulado durante el plazo, no el día a día. En esa métrica, el promedio ganó en la validación (11,26 frente a 14,51) y en la fase 6. Los modelos recursivos acumulan su propio error al usar sus predicciones como entrada. La regla de decisión exigía una mejora de al menos 5 % y estadísticamente clara, y ningún modelo la cumplió.
+Las preguntas probables y sus respuestas están en `docs/sustentacion/S2_Preguntas_probables_del_profesor.md`.
 
-**¿De dónde sale el 1,25?**
-De simular día a día la fórmula de la app con la demanda sintética:
-- pedidos cada 3, 4, 5 y 3–5 días al azar;
-- llegada el día del plazo;
-- ventas perdidas si se agota el stock.
+## Si algo falla en vivo
 
-Se eligió el menor multiplicador con el que los 12 productos superan el 90 % en los tres escenarios. Luego se confirmó con semillas nuevas dos veces (fases 9 y 10).
-
-**¿Por qué no se reentrenaron los modelos con los datos nuevos?**
-Porque son sintéticos y reentrenar con ellos solo ajustaría el modelo al generador. Además, el test original ya se usó una vez (SBA frente a mean_28) y no puede volver a servir para elegir. Reentrenar tiene sentido con datos reales y un protocolo fijado antes.
-
-**¿Cómo evitan la fuga de información (usar el futuro para pronosticar)?**
-- Los pronósticos son de origen fijo: después del origen, los rezagos usan predicciones, nunca ventas futuras.
-- Hay pruebas automáticas que lo verifican: la paridad entre entrenamiento y app, y el seguimiento comparado con un pronóstico hecho antes de importar.
-
-**¿Qué pasa con los días sin stock?**
-Ese día la venta registrada es menor que la demanda (venta censurada). El seguimiento excluye las ventanas con días sin stock, y las simulaciones modelan ventas perdidas.
-
-**¿Por qué rechazaron las mejoras de la fase 10 si ahorraban inventario?**
-Porque el ahorro aparecía solo en las réplicas con las que se eligieron. Con réplicas nuevas, algún producto bajaba del 90 % (SKU-1007 al 87,8 %). La regla se fijó antes de ver resultados, y cambiarla después sería ajustar a conveniencia.
-
-**¿Qué beneficio económico tiene?**
-No está medido y no lo afirmamos. La curva servicio-inventario (fase 7) muestra cuánto inventario cuesta cada nivel de servicio. Cuantificar el beneficio requiere costos reales y un piloto comparado con la operación actual.
-
-**¿Es seguro el servidor?**
-- Solo escucha en el equipo local y valida las cabeceras Host y Origin.
-- Limita el tamaño de las peticiones y rechaza datos mal formados.
-- Es un servidor de demostración. Para producción harían falta autenticación, HTTPS y respaldos.
-
-**¿Se puede reproducir?**
-- Cada fase guarda su protocolo con huella SHA-256, sus semillas y sus resultados.
-- Las pruebas reproducen las métricas publicadas.
-- `MANIFEST_SHA256.csv` lista las huellas de todos los archivos.
-- Limitación conocida: `training/entrenar_primer_modelo.py` necesita `predicciones_validacion_baselines.csv`, que no está en la entrega. Las métricas sí se reproducen desde los modelos guardados (`tests_consistencia.py`).
+- **Render tarda:** usar Vercel (misma base y mismas cuentas).
+- **Sin internet:** usar el plan B local (paso 0.4) o las capturas de `docs/capturas/`.
+- **Cuenta bloqueada** por 5 intentos fallidos: esperar 5 minutos o usar `supervisor`.
+- En cualquier caso: "Este flujo está cubierto por las pruebas automáticas", y mostrar la terminal con 43/43.

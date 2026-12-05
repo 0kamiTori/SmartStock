@@ -1,5 +1,7 @@
 # API local
 
+*Grupo D192P · Integrantes: Julian Hernando Perez Villamizar, John Eduardo Ortiz Castellanos y Juan David Paredes Cubides*
+
 GET /: interfaz. GET /api/products: catálogo y última existencia. GET /api/metrics: métricas históricas. GET /api/history: últimas 100 ejecuciones. GET /api/export: esas ejecuciones como CSV.
 
 POST /api/forecast, JSON: {"sku":"SKU-1001","model":"mean_28","pending_receipts":0}. Métodos: mean_28, ridge, decision_tree, random_forest. Devuelve run_id, origen, versión del modelo, huella de historia, 30 días, consumo en plazo, stock, stock de seguridad aplicado (`safety_stock` = `safety_multiplier` × `safety_stock_catalog`; desde 0.1.2 el multiplicador es 1,25), sugerencia y fecha condicional de agotamiento (null si no ocurre en el horizonte).

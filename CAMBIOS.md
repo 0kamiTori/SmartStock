@@ -1,5 +1,11 @@
 # Registro de desarrollo
 
+*Grupo D192P · Integrantes: Julian Hernando Perez Villamizar, John Eduardo Ortiz Castellanos y Juan David Paredes Cubides*
+
+## 0.3.0-docs · 05/12/2026 — documentación
+
+- Informes 01–06 actualizados a 0.3.0, con integrantes y capturas; guion para tres integrantes; `docs/sustentacion/` (qué exponer, preguntas probables, qué estudiar). Sin cambios de código.
+
 ## 0.3.0 · 05/12/2026 — inicio de sesión y roles, respaldo y restauración probados, reproducción del entrenamiento
 
 - Nuevo `auth.py`: usuarios, contraseñas PBKDF2, sesiones en base de datos, bloqueo por intentos, roles consulta/auditor/aprobador, registro de accesos, gestión por consola.
