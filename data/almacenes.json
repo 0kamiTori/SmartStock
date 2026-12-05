@@ -1,0 +1,10 @@
+{
+  "nota": "Almacenes FICTICIOS para demostración académica. El stock de cada SKU se reparte entre ellos a partir del último saldo del histórico.",
+  "almacenes": [
+    {"id": "ALM-BUC", "nombre": "Centro de distribución Bucaramanga", "ciudad": "Bucaramanga", "tipo": "Principal", "participacion": 0.5, "pasillos": ["A", "B", "C", "D"]},
+    {"id": "ALM-FLO", "nombre": "Almacén Floridablanca", "ciudad": "Floridablanca", "tipo": "Satélite", "participacion": 0.3, "pasillos": ["A", "B"]},
+    {"id": "ALM-GIR", "nombre": "Almacén Girón", "ciudad": "Girón", "tipo": "Satélite", "participacion": 0.2, "pasillos": ["A", "B"]}
+  ],
+  "abc": {"umbral_A": 0.8, "umbral_B": 0.95, "dias_ventana": 90, "explicacion": "Clasificación de Pareto por valor consumido (ventas × costo unitario) en los últimos 90 días del histórico: A hasta el 80 % acumulado, B hasta el 95 %, C el resto."},
+  "frecuencia_conteo_dias": {"A": 30, "B": 90, "C": 180, "explicacion": "Supuesto editable de conteo cíclico (convención habitual: los A se cuentan más a menudo). No es un criterio acordado con una empresa."}
+}

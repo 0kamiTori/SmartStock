@@ -1,5 +1,12 @@
 # Registro de desarrollo
 
+## 0.2.0 · 05/12/2026 — almacenes ficticios y auditorías (ampliación de alcance aprobada por el usuario)
+
+- Nuevo `almacenes.py` y `data/almacenes.json`: inventario por ubicación en 3 almacenes ficticios, ABC, cobertura, auditorías por conteo cíclico (a ciegas, tolerancia, simulación sintética), cierre con IRA y valor, ajustes con kárdex, conciliación y cadena de huellas SHA-256.
+- `core.py`: el almacén se crea al iniciar `Store`; el adaptador PostgreSQL devuelve el id de `audits` y `movements` y usa un bloqueo consultivo como `BEGIN IMMEDIATE`.
+- `app.py`: 12 rutas nuevas. `static/index.html`: pestaña "Almacenes y auditoría".
+- Nuevo `tests_almacenes.py` (14 pruebas). Sin cambios en modelos, pesos, política de reposición ni pronósticos. Versión anterior: etiqueta `v0.1.6` y `versiones_previas/0.1.6/`.
+
 ## 0.1.6 · 05/12/2026 — Vercel acepta el dominio principal del proyecto
 
 - `app.py`: con `VERCEL=1` se acepta el dominio de la petición; los POST siguen exigiendo el mismo origen.

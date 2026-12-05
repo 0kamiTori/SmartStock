@@ -1,6 +1,6 @@
 {
-  "version": "0.1.4",
-  "date": "2026-12-04",
+  "version": "0.2.0",
+  "date": "2026-12-05",
   "environment": {
     "python": "3.12.16",
     "numpy": "2.3.5",
@@ -14,6 +14,10 @@
     },
     "tests_consistencia.py": {
       "tests": 3,
+      "result": "passed"
+    },
+    "tests_almacenes.py": {
+      "tests": 14,
       "result": "passed"
     }
   },
@@ -44,5 +48,9 @@
   "forecast_identical_to_0.1.2": "48/48",
   "demo_data": "synthetic, imported into runtime DB 2026-12-04; backup versiones_previas/runtime_antes_demo",
   "ui_visual_review": "Chrome DevTools, 1280 px y 390 px, 04/12/2026",
-  "phase_10": "hybrid not apt; per-SKU k and lead+review formula failed confirmation; app unchanged by phase 10"
+  "phase_10": "hybrid not apt; per-SKU k and lead+review formula failed confirmation; app unchanged by phase 10",
+  "postgresql": {
+    "engine": "PostgreSQL 16 local (pgserver)",
+    "result": "pronósticos, seguimiento, almacenes, auditorías, ajustes y cadena de huellas idénticos a SQLite"
+  }
 }

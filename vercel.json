@@ -1,6 +1,6 @@
 {
   "builds": [
-    { "src": "app.py", "use": "@vercel/python", "config": { "includeFiles": ["core.py", "static/**", "data/**", "models/**"] } }
+    { "src": "app.py", "use": "@vercel/python", "config": { "includeFiles": ["core.py", "almacenes.py", "static/**", "data/**", "models/**"] } }
   ],
   "routes": [{ "src": "/(.*)", "dest": "app.py" }]
 }

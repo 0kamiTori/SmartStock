@@ -6,6 +6,7 @@ Requisitos: cargar historia válida, consultar stock por fecha, comparar método
 Pendiente de acordar con el negocio: tolerancia de error por categoría, costo de faltantes/excedentes, disponibilidad real de entregas pendientes y capacidad de almacenamiento. La fórmula de pedido incluida es una propuesta de implementación y no un óptimo económico demostrado.
 Salida: README, alcance vigente y reglas de la aplicación. Cierre del negocio: validación del usuario del objetivo y política de reposición.
 Acordado con el usuario (04/12/2026): objetivo de 90 % de tasa de servicio (unidades vendidas / demandadas) **en cada producto**; pedidos al proveedor cada 3 a 5 días; el pedido llega el día del plazo. Sigue sin acordarse el costo de faltantes/excedentes; se sustituye por la curva servicio-inventario (fase 7) y el objetivo de servicio.
+Ampliación de alcance (05/12/2026, pedida por el usuario): además de pronóstico y reposición, control de inventario por almacén con auditorías por conteo cíclico sobre almacenes ficticios (versión 0.2.0). No es modelado: no cambia los datos de entrenamiento, los modelos ni su evaluación. Siguen excluidos inspección visual, flotas y conductores.
 
 ## 2. Comprensión de los datos
 Fuentes: 1.997 movimientos, catálogo de 12 SKU y parámetros de proveedores. Datos sintéticos, 150 días, del 13/05 al 09/10/2026. Las ventas registradas no identifican demanda perdida. Catálogo y plazos carecen de historial de disponibilidad, por lo que no son predictores de ventas.

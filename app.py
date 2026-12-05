@@ -2,9 +2,9 @@
 Local: python app.py  (http://127.0.0.1:8765)
 Nube:  Render ejecuta `python app.py` con HOST=0.0.0.0 y PORT; Vercel usa el objeto WSGI `app` de este archivo.
 """
-import json,csv,io,os,sys,logging,threading
+import json,csv,io,os,re,sys,logging,threading
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse,parse_qs
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from core import Store
 ROOT=Path(__file__).resolve().parent
@@ -52,6 +52,18 @@ def handle(store,method,path,headers,read_body,port):
                 o=io.StringIO();w=csv.writer(o);w.writerow(['ejecucion','fecha','sku','modelo','origen','stock','consumo_plazo','pedido_sugerido'])
                 for r in store().history():w.writerow([r['id'],r['created'],r['sku'],r['model'],r['origin'],r['stock'],r['lead_consumption'],r['suggested_order']])
                 return out(200,o.getvalue(),'text/csv; charset=utf-8')
+            # 0.2.0: almacenes y auditorías
+            if route=='/api/warehouses':return out(200,store().wh.overview())
+            if route=='/api/reconciliation':return out(200,store().wh.reconciliation())
+            if route=='/api/audits':return out(200,store().wh.list())
+            if route=='/api/audits/verify':return out(200,store().wh.verify())
+            if route=='/api/movements':
+                w=(parse_qs(urlparse(path).query).get('warehouse') or [None])[0]
+                return out(200,store().wh.movements(w))
+            m=re.fullmatch(r'/api/warehouses/([A-Z0-9-]{1,20})',route)
+            if m:return out(200,store().wh.detail(m[1]))
+            m=re.fullmatch(r'/api/audits/(\d{1,9})(/export)?',route)
+            if m:return out(200,store().wh.export(int(m[1])),'text/csv; charset=utf-8') if m[2] else out(200,store().wh.get(int(m[1])))
             return out(404,{'error':'Ruta no encontrada'})
         if method!='POST':return out(405,{'error':'Método no permitido'})
         if not origin_ok(headers.get('Origin'),host,port):return out(403,{'error':'Origen no permitido'})
@@ -64,8 +76,19 @@ def handle(store,method,path,headers,read_body,port):
         if route=='/api/import':
             if os.environ.get('SMARTSTOCK_ALLOW_IMPORT','1')=='0':return out(403,{'error':'La importación está desactivada en esta instalación pública.'})
             return out(200,store().import_csv(data['csv']))
+        if route=='/api/audits':return out(200,store().wh.create(data))
+        m=re.fullmatch(r'/api/audits/(\d{1,9})/(counts|simulate|close|void)',route)
+        if m:
+            aid,action=int(m[1]),m[2];wh=store().wh
+            if action=='counts':return out(200,wh.save_counts(aid,data.get('lines')))
+            if action=='simulate':return out(200,wh.simulate(aid))
+            if action=='close':return out(200,wh.close(aid,data.get('apply_adjustments',False),data.get('approved_by')))
+            return out(200,wh.void(aid,data.get('reason')))
         return out(404,{'error':'Ruta no encontrada'})
-    except (ValueError,KeyError,TypeError,OverflowError) as e:return out(400,{'error':str(e)})
+    except KeyError as e:
+        msg=e.args[0] if e.args and isinstance(e.args[0],str) and ' ' in e.args[0] else f'Falta el campo {e}'
+        return out(404 if 'no encontrad' in msg else 400,{'error':msg})
+    except (ValueError,TypeError,OverflowError) as e:return out(400,{'error':str(e)})
     except Exception:
         logging.exception('Error al procesar la operación')
         return out(500,{'error':'No se pudo completar la operación. Revisa el registro del servidor.'})

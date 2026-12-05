@@ -49,10 +49,10 @@ class _PgConn:
     @staticmethod
     def sql(q):
         q=q.replace('?','%s').replace(' REAL',' DOUBLE PRECISION').replace('id INTEGER PRIMARY KEY','id SERIAL PRIMARY KEY')
-        return 'LOCK TABLE daily IN EXCLUSIVE MODE' if q.strip()=='BEGIN IMMEDIATE' else q
+        return 'SELECT pg_advisory_xact_lock(1)' if q.strip()=='BEGIN IMMEDIATE' else q  # escritura exclusiva, como BEGIN IMMEDIATE en SQLite
     def execute(self,q,params=()):
         cur=self.conn.cursor()
-        if q.startswith('INSERT INTO forecasts'):
+        if q.startswith(('INSERT INTO forecasts','INSERT INTO audits','INSERT INTO movements')):
             cur.execute(self.sql(q)+' RETURNING id',params);return type('Inserted',(),{'lastrowid':cur.fetchone()[0]})()
         cur.execute(self.sql(q),params);return cur
     def executemany(self,q,rows):self.conn.cursor().executemany(self.sql(q),rows)
@@ -88,6 +88,9 @@ class Store:
         self.leads=json.loads((self.root/'data/lead_times.json').read_text())
         # En la nube: si la base se acaba de crear, se cargan también los 55 días sintéticos de demostración.
         if seed_demo:self.import_csv((self.root/'data/demo/ventas_sinteticas_2026-10-10_a_2026-12-03.csv').read_text(encoding='utf-8'))
+        # 0.2.0: almacenes ficticios, inventario por ubicación y auditorías (módulo almacenes.py).
+        from almacenes import Warehouses
+        self.wh=Warehouses(self)
     @contextmanager
     def connect(self):
         if self.database_url:

@@ -478,3 +478,38 @@ Decisión según la regla:
 **Limitaciones.** Vercel se verifica tras este despliegue. La URL pública no tiene autenticación.
 
 **Siguiente paso.** Comprobar la URL de Vercel y que el historial se comparte con Render.
+
+## Entrada 11 — 05/12/2026 — Versión 0.2.0: almacenes ficticios y auditoría de inventario
+
+**Problema.** El usuario pidió que la app no solo pronostique, sino que permita **auditar almacenes ficticios con sus productos alojados en la aplicación**, con otras funciones útiles, y que quede funcionando en Vercel y Render. Los documentos de contexto (RAG, guía CRISP-DM, informes, pitch, presentaciones) no describen esta función: el RAG solo menciona la "auditoría inmutable" como trabajo futuro y el almacén único como supuesto. El diseño sigue prácticas estándar de control de inventario.
+
+**Cambio de alcance (explicado y aprobado por pedido explícito).** Antes: predicción de ventas, consumo y apoyo a la reposición. Ahora, además: control de inventario por almacén y auditoría. Siguen excluidos inspección visual, flotas y conductores. Versión anterior conservada en la etiqueta git `v0.1.6` y en `versiones_previas/0.1.6/`.
+
+**Archivos afectados.**
+- Nuevos: `almacenes.py` (lógica), `data/almacenes.json` (3 almacenes ficticios, reglas ABC y frecuencias), `tests_almacenes.py`.
+- `core.py`: crea el módulo al iniciar; adaptador PostgreSQL generalizado.
+- `app.py`: rutas `/api/warehouses`, `/api/reconciliation`, `/api/audits` (crear, ver, contar, simular, cerrar, anular, exportar, verificar) y `/api/movements`.
+- `static/index.html`: pestaña "Almacenes y auditoría".
+- Documentación: `README.md`, `API.md`, `CAMBIOS.md`, `CRISP_DM.md`, `VERIFICACION.json`.
+
+**Solución.**
+- *Inventario por ubicación:* el último saldo de cada SKU se reparte 50 % / 30 % / 20 % entre los almacenes; en el principal, 70 % en picking y 30 % en reserva. Al sembrar cuadra exactamente con el histórico.
+- *ABC:* Pareto por valor consumido en 90 días (80 % / 95 %). *Frecuencia de conteo:* A 30, B 90, C 180 días; es un supuesto editable, no un criterio acordado con una empresa.
+- *Auditoría:* fotografía de cantidades del sistema; conteo a ciegas opcional; tolerancia; conteo manual o simulado (sintético y reproducible, marcado como tal). Al cerrar: IRA (líneas dentro de tolerancia), exactitud en valor, faltantes y sobrantes, por clase ABC y mayores diferencias.
+- *Ajustes:* solo con responsable que aprueba; cambian el inventario por ubicación y quedan en el kárdex. **No** cambian el histórico de ventas ni los pronósticos.
+- *Integridad:* huella SHA-256 de cada auditoría cerrada encadenada con la anterior; la verificación detecta alteraciones posteriores al cierre.
+
+**Efecto esperado.** La app cubre también el control físico del inventario en almacenes de demostración. Los pronósticos y la reposición no cambian.
+
+**Pruebas ejecutadas.**
+- `tests.py` 16/16, `tests_consistencia.py` 3/3 y `tests_almacenes.py` 14/14 (siembra, ABC, conteo a ciegas, una auditoría abierta por almacén, validaciones, IRA y valor, tolerancia, ajustes sin tocar el histórico ni el pronóstico, simulación reproducible, cadena de huellas y detección de alteraciones, anulación, filtros de alcance, rutas HTTP con Host/Origin, 404 y CSV).
+- PostgreSQL 16 real en local: resumen, conciliación, auditorías, IRA, ajustes y cadena idénticos a SQLite; alteración detectada.
+- Interfaz en Chrome (copia de la base, puerto 8799): crear auditoría a ciegas, simular, cerrar con ajustes, kárdex y verificación; sin errores de consola; sin desborde a 390 px.
+
+**Limitaciones.**
+- Almacenes, conteos simulados y ABC salen de datos sintéticos: demuestran el procedimiento, no exactitud real de un almacén.
+- Sin autenticación: el auditor y el aprobador son nombres declarados. La cadena de huellas detecta alteraciones, pero quien controle la base podría recalcularla entera; para garantía fuerte haría falta firmar o publicar la última huella fuera de la base.
+- Una importación nueva de ventas no mueve el inventario por ubicación; la conciliación lo muestra.
+- Los informes de `docs/entrega` (Cascada fases 3 a 5) describen la 0.1.4: no incluyen este módulo.
+
+**Siguiente paso.** Verificar Render y Vercel con la 0.2.0; actualizar los informes de entrega si el módulo debe sustentarse.

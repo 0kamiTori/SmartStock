@@ -78,3 +78,16 @@ En `docs/entrega/`, en Word (.docx) y con su fuente en Markdown (.md):
 ## Despliegue en la nube
 
 Render, Vercel y base de datos Neon: ver `DESPLIEGUE.md`.
+
+## Almacenes y auditoría (0.2.0)
+
+Pestaña **Almacenes y auditoría** de la interfaz:
+- **Tres almacenes ficticios** (Bucaramanga, Floridablanca, Girón) con inventario por ubicación (pasillo-estante-nivel). Se siembran repartiendo el último saldo del histórico, así que al inicio cuadran con él.
+- **Clasificación ABC** por valor consumido en 90 días y **frecuencia de conteo** por clase (30/90/180 días, supuesto editable en `data/almacenes.json`).
+- **Cobertura**: días que alcanza el stock al consumo medio de 28 días; se marca si es menor que el plazo del proveedor.
+- **Auditoría por conteo cíclico**: alcance (todo, pendientes, clase ABC o categoría), conteo a ciegas, tolerancia, conteo manual o **simulado** (sintético, para demostración), cierre con IRA, exactitud en valor, faltantes y sobrantes por clase ABC.
+- **Ajustes aprobados** con responsable y **kárdex**; **conciliación** con el histórico.
+- **Integridad**: cada auditoría cerrada guarda una huella SHA-256 encadenada con la anterior; "Verificar integridad" detecta cualquier alteración posterior.
+- Exportación CSV de cada auditoría. Pruebas: `python tests_almacenes.py` (14).
+
+Los ajustes no cambian el histórico de ventas ni los modelos. No hay autenticación: el nombre del auditor y del aprobador es declarativo.
