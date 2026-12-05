@@ -597,3 +597,27 @@ Decisión según la regla:
 - Las contraseñas de la nube no figuran en ningún documento: se entregaron por el chat.
 
 **Siguiente paso.** Ensayar el guion con la app en la nube; cambiar las contraseñas y la clave de Neon después de la sustentación.
+
+## Entrada 14 — 05/12/2026 — Presentación actualizada a 0.3.0
+
+**Problema.** La presentación (`docs/SmartStock_AI_Modelado_Inventario_v0.1.4.pptx`) describía la app local 0.1.4, sin almacenes, acceso por roles, nube ni reproducción, y no nombraba a los integrantes.
+
+**Archivos afectados.**
+- Nuevo: `docs/SmartStock_AI_Presentacion_v0.3.0.pptx`. La versión 0.1.4 se conserva sin cambios.
+- Modificados: `docs/GUION_SUSTENTACION.md` (reparto de diapositivas) y `docs/sustentacion/S1_Que_exponer.md`.
+
+**Solución.**
+- Portada con los tres integrantes y la versión 0.3.0.
+- Tabla CRISP-DM con el estado actual.
+- Cinco diapositivas nuevas: auditoría de almacenes, acceso por roles, comprobaciones (43 pruebas, modelos idénticos, restauración de Neon), despliegue en la nube y capturas de la app.
+- Conclusiones actualizadas y numeración rehecha.
+- Notas con "Presenta: …" en cada diapositiva.
+- En la diapositiva 22, la tabla pisaba el texto (venía de la 0.1.4): se ajustaron el ancho de las columnas y la letra.
+
+**Efecto esperado.** La presentación coincide con la app publicada y con el guion. No cambia código, modelos ni cifras.
+
+**Pruebas ejecutadas y resultados medidos.**
+- El validador de paquetes OOXML pasó.
+- Las 29 diapositivas se exportaron con PowerPoint y se revisaron visualmente. Se corrigieron los desbordes de texto de las diapositivas 22, 24, 26, 27 y 29.
+
+**Limitaciones.** Las cifras de las diapositivas 2 a 22 no se recalcularon: son las mismas de la 0.1.4, que no cambiaron.

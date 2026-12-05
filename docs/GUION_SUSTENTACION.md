@@ -11,6 +11,15 @@
 | 3 | **Juan David Paredes Cubides** | 9:30–15:00 | La aplicación: desarrollo, pruebas y despliegue (cascada y CRISP-DM fase 6), con demostración en vivo |
 | Cierre | Julian | 15:00–15:30 | Conclusiones y limitaciones |
 
+**Presentación:** `docs/SmartStock_AI_Presentacion_v0.3.0.pptx` (29 diapositivas; las notas de cada una dicen quién la presenta).
+
+| Diapositivas | Quién |
+|---|---|
+| 1–6 (portada, alcance, CRISP-DM, datos, preparación, partición) | Julian |
+| 7–22 (modelos, métricas, validación, fases 6–10). Las 12, 14, 17 y 18 son de apoyo: se pasan rápido | John |
+| 23–28 (seguimiento, almacenes, roles, comprobaciones, nube, capturas) y luego la demostración en vivo | Juan David |
+| 29 (conclusiones) | Julian |
+
 ## 0. Preparación (30 minutos antes)
 
 1. **Despertar Render:** abrir https://smartstock-ai-tvbw.onrender.com. El plan gratuito se duerme y la primera carga tarda cerca de un minuto.
