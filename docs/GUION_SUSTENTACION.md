@@ -11,14 +11,15 @@
 | 3 | **Juan David Paredes Cubides** | 9:30–15:00 | La aplicación: desarrollo, pruebas y despliegue (cascada y CRISP-DM fase 6), con demostración en vivo |
 | Cierre | Julian | 15:00–15:30 | Conclusiones y limitaciones |
 
-**Presentación:** `docs/SmartStock_AI_Presentacion_v0.3.0.pptx` (29 diapositivas; las notas de cada una dicen quién la presenta).
+**Presentación:** `docs/SmartStock_AI_Presentacion_Sustentacion.pptx` (30 diapositivas). Cada diapositiva tiene una frase explicativa debajo del título que sirve de apoyo para hablar. Las notas del orador dicen quién la presenta, qué decir y de dónde sale cada cifra. La versión anterior (`docs/SmartStock_AI_Presentacion_v0.3.0.pptx`) se conserva.
 
-| Diapositivas | Quién |
-|---|---|
-| 1–6 (portada, alcance, CRISP-DM, datos, preparación, partición) | Julian |
-| 7–22 (modelos, métricas, validación, fases 6–10). Las 12, 14, 17 y 18 son de apoyo: se pasan rápido | John |
-| 23–28 (seguimiento, almacenes, roles, comprobaciones, nube, capturas) y luego la demostración en vivo | Juan David |
-| 29 (conclusiones) | Julian |
+| Diapositivas | Sección | Quién |
+|---|---|---|
+| 1–9 | Portada, agenda, problema, qué hace la app, metodologías y fases 1 a 3 (negocio, datos, preparación y partición) | Julian |
+| 10–16 | Fases 4 y 5: métodos, cómo medimos el error, resultado central, período nuevo, stock de seguridad, política 1,25 y mejoras rechazadas | John |
+| 17–22 | La aplicación: seguimiento del error, auditoría, roles, comprobaciones, nube y capturas; luego la demostración en vivo | Juan David |
+| 23–24 | Conclusiones, límites, siguiente paso y preguntas | Julian |
+| 25–30 | Anexo para preguntas: configuración de modelos, tres cortes, test original, ocho métodos, agotamiento y glosario | Quien responda (sobre todo John) |
 
 ## 0. Preparación (30 minutos antes)
 

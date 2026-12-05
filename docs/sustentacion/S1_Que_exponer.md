@@ -70,7 +70,7 @@ Una frase que los tres deben poder decir de memoria:
 | Material | Dónde |
 |---|---|
 | Guion con el reparto por persona | `docs/GUION_SUSTENTACION.md` |
-| Presentación (29 diapositivas, con notas por presentador) | `docs/SmartStock_AI_Presentacion_v0.3.0.pptx` |
+| Presentación reestructurada (30 diapositivas: 24 de exposición y 6 de anexo, con notas por presentador) | `docs/SmartStock_AI_Presentacion_Sustentacion.pptx` |
 | Preguntas probables con respuesta | `docs/sustentacion/S2_Preguntas_probables_del_profesor.md` |
 | Temas de estudio | `docs/sustentacion/S3_Que_estudiar.md` |
 | Informes CRISP-DM (01–06) y cascada (07–09) | `docs/entrega/` (.md y .docx) |

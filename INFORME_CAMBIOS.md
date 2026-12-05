@@ -664,3 +664,49 @@ Decisión según la regla:
 - Las notas de las diapositivas 24 y 25 de la presentación todavía citan los números de informe anteriores (04 y 05, ahora 07 y 08): el archivo estaba abierto en PowerPoint y no se pudo guardar.
 
 **Siguiente paso.** Con datos reales, repetir el perfil de la fase 2 y confirmar con el dueño del dato el significado de un día sin registros.
+
+## Entrada 16 — 05/12/2026 — Presentación reestructurada para la sustentación
+
+**Problema.** La presentación 0.3.0 tenía poco texto explicativo: los títulos y las tablas no alcanzaban para apoyarse al hablar. Algunas diapositivas estaban cargadas de tablas, y las de apoyo estaban mezcladas con las de exposición.
+
+**Archivos afectados.**
+- Nuevos:
+  - `docs/SmartStock_AI_Presentacion_Sustentacion.pptx`
+  - `docs/presentacion_build.js` (el generador, con pptxgenjs)
+- Actualizados: `docs/GUION_SUSTENTACION.md` y `docs/sustentacion/S1_Que_exponer.md` (con sus .docx).
+- `docs/SmartStock_AI_Presentacion_v0.3.0.pptx` se conserva sin cambios.
+
+**Solución.**
+- **Cinco secciones con agenda:** problema y método, negocio y datos, modelos y evaluación, la aplicación, y conclusiones.
+- **Texto de apoyo en cada diapositiva:**
+  - una frase explicativa de una o dos líneas debajo del título;
+  - un solo elemento visual principal: gráfico, cifras destacadas, tarjetas o diagrama;
+  - una nota de una línea con la advertencia o la idea clave.
+- **Contenido nuevo:**
+  - las fases 1 a 3 con los datos del perfil (patrón semanal y demanda intermitente);
+  - el resultado central en una sola diapositiva, con el error diario y el error en el plazo lado a lado;
+  - la fórmula del pedido completa;
+  - el flujo de auditoría;
+  - el diagrama de la nube;
+  - una diapositiva de límites y siguiente paso.
+- **Anexo para preguntas:** las diapositivas de apoyo pasan a un anexo (configuración de modelos, tres cortes, test original, ocho métodos y agotamiento) y se agrega un glosario.
+- **Diseño:**
+  - letra mínima de 13 puntos; títulos de 28 y frases explicativas de 16;
+  - los colores de la versión anterior;
+  - gráficos nativos de PowerPoint, que se pueden editar.
+- **Notas del orador:** dicen quién presenta, qué decir y la fuente de cada cifra.
+
+**Efecto esperado.** Los integrantes pueden apoyarse en el texto de cada diapositiva sin saturar al público. No cambia el código, los modelos, las cifras, la política de reposición ni el alcance.
+
+**Pruebas ejecutadas y resultados medidos.**
+- El validador de paquetes OOXML pasó.
+- Las 30 diapositivas se exportaron con PowerPoint y se revisaron visualmente. Se corrigieron:
+  - los títulos, que salían centrados;
+  - tablas con espacio sobrante;
+  - una palabra que se cortaba en un encabezado;
+  - una etiqueta que dejaba el "%" en una línea sola.
+- Las cifras salen de la presentación 0.3.0 y del perfil de datos recalculado hoy, salvo dos que vienen de los informes de la fase 1: los 3 a 5 días entre pedidos y la llegada el día del plazo.
+
+**Limitaciones.**
+- El tiempo de cada bloque debe ensayarse en voz alta: son 24 diapositivas para 15 minutos más la demostración.
+- Ya con PowerPoint cerrado, se corrigieron las notas de las diapositivas 24 y 25 de la presentación anterior: ahora citan los informes 07 y 08. Así queda resuelta la limitación de la entrada 15.
