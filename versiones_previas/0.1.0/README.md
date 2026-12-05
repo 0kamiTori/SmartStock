@@ -1,0 +1,48 @@
+# SmartStock AI: inventario predictivo
+
+Versión 0.1.0, 30/11/2026. Grupo D192P.
+Julian Hernando Perez Villamizar, Juan David Paredes Cubides y John Eduardo Ortiz Castellanos.
+
+## Iniciar en Windows
+
+1. Extraer el ZIP completo y entrar en esta carpeta.
+2. Instalar Python 3.12 y ejecutar `python -m venv .venv`.
+3. Ejecutar `.venv\Scripts\python -m pip install -r requirements.txt`.
+4. Ejecutar `.venv\Scripts\python app.py`.
+5. Abrir http://127.0.0.1:8765. Detener con Ctrl+C.
+
+El servidor solo escucha en el equipo local. No necesita cuentas, API de pago ni servicios en nube. Si el puerto está ocupado, usar `python app.py 8766`.
+
+## Funciones implementadas
+
+- Catálogo de 12 productos, stock y fecha de la última lectura.
+- Pronóstico recursivo de 30 días con Ridge, árbol y bosque aleatorio; referencia de promedio de 28 días.
+- Consumo acumulado durante el plazo nominal del proveedor.
+- Agotamiento condicional dentro de 30 días, sin entradas, mermas ni transferencias.
+- Pedido sugerido = máximo(0, techo(consumo en plazo + stock de seguridad - stock - recepciones pendientes declaradas)). Es una política propuesta y no validada económicamente.
+- Importación transaccional de nuevos días y exportación CSV de escenarios.
+- Historial en SQLite con modelo, huella de pesos, fecha de origen y huella de historia usada.
+
+## Qué datos representa
+
+El histórico inicial es sintético y termina el 9/10/2026. La primera ejecución muestra escenarios desde esa fecha; no simula que el almacén esté actualizado al día de hoy. Los modelos conservan su ajuste hasta 10/08/2026. Usar historia posterior como entrada no supone reentrenarlos ni genera métricas de test nuevas.
+
+Los resultados históricos están en `data/metrics.json`. Para ventas diarias, el bosque tiene menor MAE de validación y Ridge menor RMSE. Para consumo durante reposición se conserva el promedio de 28 días como opción inicial. No hay selección por SKU ni compras automáticas.
+
+## Actualizar el histórico
+
+Usar la estructura de `data/importacion_ejemplo.csv`. Cada producto debe continuar desde el día siguiente a su última lectura, sin saltos ni duplicados. Incluir explícitamente días sin ventas si se ha comprobado que el registro está completo. No se rellenan ausencias silenciosamente.
+
+Los SKU nuevos necesitan ampliar catálogo, plazos y reentrenar modelos; esta versión los rechaza. Las existencias importadas se toman como lecturas suministradas: este esquema agregado no concilia compras o mermas porque no contiene el detalle transaccional.
+
+## Pruebas y entrenamiento
+
+Ejecutar `python tests.py`. Las pruebas usan una base temporal, sin modificar tu historial.
+Para reproducir el entrenamiento anterior: `python training/entrenar_experimento_03.py`. Genera modelos en `training/experimento_03/`; no sustituye automáticamente los modelos activos de `models/`.
+Para actualizar un modelo activo se debe fijar el protocolo, evaluar un período independiente, revisar resultados y conservar la versión previa antes de reemplazar su JSON.
+
+## Alcance de esta entrega
+
+Es un prototipo local funcional, con datos y evaluación experimentales. No incluye autenticación multiusuario ni despliegue empresarial. Antes de publicarlo se necesitan HTTPS, control de acceso, servidor de aplicación apropiado, copias de seguridad probadas, retención de datos y validación de negocio. Nunca exponer directamente `app.py` a Internet.
+
+Ver `CRISP_DM.md`, `CAMBIOS.md`, `API.md` y `MANIFEST_SHA256.csv`.

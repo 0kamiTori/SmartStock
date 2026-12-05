@@ -1,0 +1,26 @@
+{
+  "lectura_objetivo_90": {
+    "diaria|mean_28": {
+      "k_min_media_90_tres_escenarios": 0.2,
+      "k_min_robusto_90_tres_escenarios": 0.2
+    },
+    "diaria|random_forest": {
+      "k_min_media_90_tres_escenarios": 0.2,
+      "k_min_robusto_90_tres_escenarios": 0.2
+    },
+    "semanal|mean_28": {
+      "k_min_media_90_tres_escenarios": 1.5,
+      "k_min_robusto_90_tres_escenarios": 1.5
+    },
+    "semanal|random_forest": {
+      "k_min_media_90_tres_escenarios": 1.5,
+      "k_min_robusto_90_tres_escenarios": 1.5
+    }
+  },
+  "paridad_con_app": true,
+  "filas_por_sku": 28800,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "segundos": 88.3
+}

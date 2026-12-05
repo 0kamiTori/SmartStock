@@ -1,0 +1,53 @@
+{
+  "fase": "07",
+  "version": "1.0",
+  "congelado": "2026-12-04, antes de generar la demanda de la fase 7 y antes de simular",
+  "objetivo": "Describir el compromiso entre nivel de servicio e inventario de la política de reposición actual de la app, para distintos tamaños del stock de seguridad, sin conocer el costo de los faltantes. Es una simulación; no cambia la política de la app.",
+  "politica_simulada": {
+    "formula": "pedido = max(0, techo(consumo_en_plazo + k * stock_seguridad - stock - pendientes)); idéntica a core.Store.forecast con k = 1",
+    "revision": "diaria, al cierre del día, con origen = último día registrado",
+    "plazo": "data/lead_times.json; el pedido emitido al cierre del día t llega al inicio del día t+L+1",
+    "multiplicadores_k": [0.0, 0.5, 1.0, 1.5, 2.0],
+    "sin_restricciones": "no se aplica max_stock, lote mínimo ni capacidad (la app tampoco); se informa cuántos días se supera max_stock"
+  },
+  "demanda": {
+    "generador": "training/fase_06/generar_periodo_sintetico.py, sin cambios",
+    "escenarios": ["E1_estable", "E2_crecimiento", "E3_caida"],
+    "replicas_por_escenario": 20,
+    "semillas": "7000 + 100*indice_escenario + replica; distintas de la fase 6",
+    "periodo": "2026-10-10 a 2027-01-07"
+  },
+  "supuestos": [
+    "Ventas perdidas: la demanda no atendida se pierde y la app solo registra lo vendido; los pronósticos siguientes usan esa venta censurada.",
+    "Stock inicial = saldo real del 2026-10-09; sin pedidos pendientes al inicio.",
+    "Recepciones completas y puntuales; sin mermas ni transferencias.",
+    "Modelos activos sin reentrenar."
+  ],
+  "metodos": ["mean_28", "ridge", "decision_tree", "random_forest"],
+  "metricas": {
+    "periodo_medido": "días 16 a 90 (se descartan 15 días de arranque, el plazo máximo)",
+    "servicio": "tasa de servicio por unidades = vendidas / demanda; unidades perdidas; proporción de días-SKU con faltante",
+    "inventario": "inventario promedio al cierre (unidades y valor a unit_cost del catálogo)",
+    "pedidos": "número de pedidos y costo de pedir (ordering_cost del catálogo, sintético)",
+    "incertidumbre": "media e intervalo 2,5-97,5 % entre réplicas independientes"
+  },
+  "lectura": {
+    "servicios_de_referencia": [0.90, 0.95, 0.98],
+    "texto": "El punto de operación lo elige el responsable del inventario a partir de la curva. Como referencia se informa el k mínimo que alcanza cada tasa de servicio por método y escenario. Un método domina a otro si, con igual o menor valor de inventario, logra mayor tasa de servicio. No se cambia la app ni se elige automáticamente un k."
+  },
+  "no_ajuste_posterior": "No se cambian supuestos, valores de k, escenarios ni métricas después de ver resultados. Correcciones de programación se documentan con una versión nueva del protocolo.",
+  "limitaciones": [
+    "Demanda sintética: el resultado depende del generador.",
+    "No hay costo de faltante; la curva sustituye a esa cifra pero no la estima.",
+    "El costo de mantener del catálogo no indica su período (anual, mensual); por eso se informa el valor del inventario y no un costo de mantener.",
+    "Revisión diaria sin restricciones logísticas: un pedido diario puede no ser realista."
+  ],
+  "huellas": {
+    "training/fase_07/simular_politica.py": "b8f88e4e2330fe90b9e280e8d8959783c3f2bcbc11c146d0d2de24e6f6cf9e88",
+    "training/fase_06/generar_periodo_sintetico.py": "08740af00e4667ce5d78137b177e78a62d8a30e8c6db7ffadbbbc18b5d0c16bd",
+    "core.py": "fc918e9906172668749499a01736373949f62c5f14504979338dcfc36aed96af",
+    "models/ridge.json": "b54bf17a3839d03addbff0cb63c026424382f977d27f47cfa25d997a84e70ffe",
+    "models/decision_tree.json": "878ac6113f688040ab2cd6d6521ac09e4864e3c297f38947dc98ade7fe4df901",
+    "models/random_forest.json": "7742931a01350fed9523d361e68ab396816dac0fd6af362968b6fa8a85091158"
+  }
+}

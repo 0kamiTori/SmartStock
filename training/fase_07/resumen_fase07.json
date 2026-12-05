@@ -1,0 +1,70 @@
+{
+  "k_minimo_por_objetivo": {
+    "E1_estable|decision_tree": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 0.5
+    },
+    "E1_estable|mean_28": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 0.5
+    },
+    "E1_estable|random_forest": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 0.5
+    },
+    "E1_estable|ridge": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 0.5
+    },
+    "E2_crecimiento|decision_tree": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 1.0
+    },
+    "E2_crecimiento|mean_28": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 1.0
+    },
+    "E2_crecimiento|random_forest": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 1.0
+    },
+    "E2_crecimiento|ridge": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 1.0
+    },
+    "E3_caida|decision_tree": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 0.5
+    },
+    "E3_caida|mean_28": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 0.5
+    },
+    "E3_caida|random_forest": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 0.5
+    },
+    "E3_caida|ridge": {
+      "k_min_servicio_90": 0.5,
+      "k_min_servicio_95": 0.5,
+      "k_min_servicio_98": 0.5
+    }
+  },
+  "paridad_con_app": true,
+  "filas_por_sku": 14400,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "segundos": 88.1
+}

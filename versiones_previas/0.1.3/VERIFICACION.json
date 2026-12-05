@@ -1,0 +1,46 @@
+{
+  "version": "0.1.3",
+  "date": "2026-12-04",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "os": "Windows 11"
+  },
+  "suites": {
+    "tests.py": {
+      "tests": 16,
+      "result": "passed"
+    },
+    "tests_consistencia.py": {
+      "tests": 3,
+      "result": "passed"
+    }
+  },
+  "coverage": [
+    "three_model_inference",
+    "saved_predictions_match",
+    "atomic_import",
+    "validation",
+    "input_type_validation",
+    "persistence",
+    "HTTP_and_origin_rejection",
+    "GET_host_rejection",
+    "feature_parity_1095_rows",
+    "recursive_forecast_parity",
+    "published_validation_metrics_reproduced",
+    "safety_multiplier_in_order",
+    "tracking_no_leak",
+    "tracking_http"
+  ],
+  "new_tests_fail_on_0.1.0_code": true,
+  "models_and_data_sha256_unchanged": true,
+  "models_retrained": false,
+  "production_approved": false,
+  "new_model_test_evaluation": false,
+  "previous_record": "versiones_previas/0.1.2/VERIFICACION.json",
+  "policy_changed": "safety stock multiplier 1.0 -> 1.25 (user approved 2026-12-04)",
+  "http_end_to_end_checked_on_temp_copy": true,
+  "forecast_identical_to_0.1.2": "48/48",
+  "demo_data": "synthetic, imported into runtime DB 2026-12-04; backup versiones_previas/runtime_antes_demo"
+}

@@ -1,0 +1,19 @@
+# Blueprint de Render: New > Blueprint > elegir este repositorio.
+services:
+  - type: web
+    name: smartstock-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: HOST
+        value: 0.0.0.0
+      - key: SMARTSTOCK_SEED_DEMO      # al crear la base carga también los 55 días sintéticos
+        value: "1"
+      - key: SMARTSTOCK_ALLOW_IMPORT   # 0 = la URL pública no admite importar CSV
+        value: "0"
+      - key: DATABASE_URL              # cadena de conexión de Neon (se pide al crear el Blueprint)
+        sync: false

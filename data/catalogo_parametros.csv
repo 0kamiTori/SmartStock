@@ -1,0 +1,13 @@
+sku,product_name,category,unit_cost,safety_stock,min_stock,reorder_point,max_stock,holding_cost_per_unit,ordering_cost,parameter_as_of_date_known,use_as_predictor_by_default
+SKU-1001,Arroz Blanco Premium 1kg,Granos,1850,91,55,297,336,407,60,0,0
+SKU-1002,Aceite Vegetal 1L,Aceites,4200,70,42,259,286,924,102,0,0
+SKU-1003,Leche Entera UHT 1L,Lacteos,3100,108,65,293,344,682,114,0,0
+SKU-1004,Galletas Chocolate 300g,Snacks,2600,66,40,192,219,572,48,0,0
+SKU-1005,Cafe Molido Premium 500g,Bebidas,9800,93,56,368,388,2156,62,0,0
+SKU-1006,Detergente Liquido 1L,Aseo,5400,90,54,225,245,1188,152,0,0
+SKU-1007,Atun Enlatado 170g,Conservas,3900,72,43,201,221,858,53,0,0
+SKU-1008,Papel Higienico x4 Rollos,Aseo,4500,60,36,186,207,990,60,0,0
+SKU-1009,Azucar Refinada 1kg,Granos,2100,76,46,261,312,462,154,0,0
+SKU-1010,Jugo Natural 500ml,Bebidas,1800,155,93,451,528,396,117,0,0
+SKU-1011,Agua Mineral 600ml,Bebidas,1200,149,89,370,461,264,87,0,0
+SKU-1012,Chocolate Barra 100g,Snacks,3400,47,28,113,133,748,104,0,0

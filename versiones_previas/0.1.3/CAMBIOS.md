@@ -1,0 +1,53 @@
+# Registro de desarrollo
+
+## Fase 10 · 04/12/2026 — mejoras opcionales evaluadas, ninguna adoptada
+
+- Nuevo `training/fase_10/`: método híbrido (no apto: +1,2 % no significativo en estable, peor en crecimiento y caída); stock de seguridad por SKU y fórmula plazo + revisión (fallan la confirmación con semillas nuevas: SKU por debajo del 90 %). Se mantiene 1,25 global y mean_28. Sin cambios en la app.
+
+## 0.1.3 · 04/12/2026 — datos de demostración y seguimiento del error
+
+- Nuevo `training/demo/generar_datos_demo.py` y `data/demo/`: 55 días sintéticos (10/10 a 03/12/2026), importados en la base local (respaldo en `versiones_previas/runtime_antes_demo/`).
+- `core.py`: `predict_path` (pronóstico recursivo reutilizado por `forecast`, sin cambio de resultados: 48/48 idénticos) y `tracking()`. `app.py`: `GET /api/tracking`. Pantalla: sección "Seguimiento del pronóstico".
+- Pruebas: `test_tracking_empty_then_no_leak` y la ruta nueva en la prueba de cabecera Host. Sin cambios en modelos, pesos, política ni alcance. Versión anterior en `versiones_previas/0.1.2/`.
+
+## 0.1.2 · 04/12/2026 — stock de seguridad × 1,25 (aprobado por el usuario)
+
+- `core.py`: el pedido sugerido usa 1,25 × el stock de seguridad del catálogo (`SAFETY_MULTIPLIER`). La respuesta incluye `safety_stock_catalog` y `safety_multiplier`; `safety_stock` es el valor aplicado. La pantalla muestra el stock de seguridad aplicado.
+- Motivo: fase 9 (simulación sintética) con los datos del usuario: 90 % de servicio en cada producto, pedidos cada 3 a 5 días, llegada el día del plazo. Con 1,0, dos SKU quedaban en 88–89 % con pedidos cada 5 días y demanda creciente.
+- Nueva prueba `test_safety_multiplier_in_order`; con multiplicador 1,0 la sugerencia es idéntica a 0.1.1 en 48 casos. Versión anterior en `versiones_previas/0.1.1/`.
+
+## Fase 9 · 04/12/2026 — elección del multiplicador con pedidos cada 3-5 días
+
+- Nuevo `training/fase_09/`: protocolo fijado; selección (semillas 9000+) y confirmación (9500+). Resultado: k = 1,25 (mínimo por SKU 96 % en la confirmación). La variante que cubre plazo + días hasta el siguiente pedido lograría lo mismo con menos inventario; solo informativa.
+
+## Fase 8 · 04/12/2026 — sensibilidad: llegada en el día L, objetivo 90 %
+
+- Nuevo `training/fase_08/`: protocolo fijado, simulador (reutiliza la fórmula de la fase 7), rejilla fina de k y revisión diaria/semanal.
+- Resultado (sintético): con revisión diaria, k = 0,2 da ≥ 90 % de servicio agregado en los tres escenarios con ≈29 % del inventario de k = 1; para que cada SKU llegue al 90 % hacen falta k = 0,75 (mean_28). Revisión semanal: k = 1,5. No se cambia la política de la app.
+
+## Fase 7 · 04/12/2026 — simulación de la política de reposición
+
+- Nuevo `training/fase_07/`: protocolo fijado, simulador diario de la fórmula de la app con k × stock de seguridad (0 a 2), ventas perdidas y resultados.
+- Resultado (sintético): el tamaño del stock de seguridad pesa más que el método de pronóstico; k = 0,5 logra ≈98 % de servicio con la mitad del inventario de k = 1. No se cambia la política de la app.
+
+## Fase 6 · 04/12/2026 — evaluación en período sintético nuevo
+
+- Nuevo `training/fase_06/`: protocolo fijado antes de los datos, generador calibrado hasta 09/09/2026, evaluador y resultados.
+- Resultado: ningún modelo aprendido supera a mean_28 en consumo en plazo según la regla fijada; mean_28 se mantiene para reposición. Sin cambios en la app ni en los modelos.
+
+## 0.1.1 · 04/12/2026 — robustez y pruebas de consistencia
+
+- Corrige cuatro defectos comprobados: `csv` no textual daba 500 (ahora 400); fila incompleta daba un mensaje técnico (ahora indica la línea); `pending_receipts: true` se aceptaba como 1 (ahora 400); las rutas GET no validaban la cabecera Host (ahora 403).
+- Añade 4 pruebas a `tests.py` y crea `tests_consistencia.py` (paridad de variables, paridad del pronóstico recursivo y reproducción de métricas publicadas, solo inferencia).
+- Sin cambios en pesos, datos, métricas, política de reposición ni alcance (SHA-256 de `models/` y `data/` comprobados).
+- Versiones anteriores en `versiones_previas/0.1.0/`. Detalle completo en `INFORME_CAMBIOS.md`.
+
+## 0.1.0 · 30/11/2026
+
+- Alcance vigente: inventario predictivo. Se actualizan presentación, pitch e informes vigentes para reflejar esta decisión.
+- Se conservaron pesos y métricas de los tres modelos. No se realizó una nueva evaluación del test ni se modificaron resultados para adaptarlos a la interfaz.
+- Se implementaron UI, API local, SQLite, escenarios y registro de versiones. Esto permite usar los pronósticos, pero no demuestra beneficios operativos.
+- La importación exige continuidad y no modifica registros anteriores. Evita interpretar silenciosamente faltantes como cero, a costa de exigir corrección de la fuente.
+- Se propone una fórmula de pedido con stock de seguridad y recepciones pendientes. Su validación económica está pendiente.
+- Se mantienen las fechas de dato y ajuste visibles. Los datos de demostración no se presentan como inventario actual.
+- Se añadieron pruebas de inferencia, persistencia, importación atómica, validación y HTTP. El resultado de esas pruebas se guarda al empaquetar.

@@ -1,0 +1,11 @@
+{
+  "etapa": "seleccion",
+  "filas": 63360,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "k_min_cada_sku_90_A_actual": 1.25,
+  "k_min_cada_sku_90_B_plazo_mas_revision": 0.5,
+  "k_elegido_A": 1.25,
+  "nota": "k_elegido_A se aplica a la app (aprobado por el usuario 04/12/2026). B es informativa."
+}

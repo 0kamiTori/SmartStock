@@ -1,0 +1,253 @@
+{
+  "escenarios": {
+    "E1_estable": {
+      "decision_tree": {
+        "MAE_plazo": 23.38568122504901,
+        "WAPE_plazo": 0.25256939834090275,
+        "sesgo_plazo": 7.726723265875343,
+        "MAE_diario": 5.9459940874446096,
+        "RMSE_diario": 7.989367419120409,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0038888888888888888,
+        "sku_rmse_sobre_limite": [
+          "SKU-1007",
+          "SKU-1012"
+        ],
+        "ventanas": 1800,
+        "cumple_tolerancia": false,
+        "diferencia_MAE_vs_mean_28": 7.335641542509326,
+        "IC95_diferencia": [
+          6.373965690057292,
+          8.364698498463072
+        ],
+        "mejora_relativa": -0.4570481872695637
+      },
+      "mean_28": {
+        "MAE_plazo": 16.050039682539683,
+        "WAPE_plazo": 0.17334320206266157,
+        "sesgo_plazo": -2.3473412698412703,
+        "MAE_diario": 5.593478835978831,
+        "RMSE_diario": 7.819765859361658,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0033333333333333335,
+        "sku_rmse_sobre_limite": [],
+        "ventanas": 1800,
+        "cumple_tolerancia": true
+      },
+      "random_forest": {
+        "MAE_plazo": 16.68118893348325,
+        "WAPE_plazo": 0.1801597230371877,
+        "sesgo_plazo": 1.6990901563117353,
+        "MAE_diario": 5.375717689080076,
+        "RMSE_diario": 7.419312009391643,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0005555555555555556,
+        "sku_rmse_sobre_limite": [],
+        "ventanas": 1800,
+        "cumple_tolerancia": true,
+        "diferencia_MAE_vs_mean_28": 0.6311492509435682,
+        "IC95_diferencia": [
+          0.14055702751752702,
+          1.1632632412419839
+        ],
+        "mejora_relativa": -0.039323843643213854
+      },
+      "ridge": {
+        "MAE_plazo": 19.36817190304262,
+        "WAPE_plazo": 0.20917960342651512,
+        "sesgo_plazo": 10.497623633348287,
+        "MAE_diario": 5.4566047166019285,
+        "RMSE_diario": 7.371328700698542,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0,
+        "sku_rmse_sobre_limite": [
+          "SKU-1007",
+          "SKU-1012"
+        ],
+        "ventanas": 1800,
+        "cumple_tolerancia": false,
+        "diferencia_MAE_vs_mean_28": 3.318132220502941,
+        "IC95_diferencia": [
+          2.830527012852968,
+          3.7958426548066737
+        ],
+        "mejora_relativa": -0.20673669885767507
+      }
+    },
+    "E2_crecimiento": {
+      "decision_tree": {
+        "MAE_plazo": 25.58128241573572,
+        "WAPE_plazo": 0.25312547536061203,
+        "sesgo_plazo": 2.5936360178157085,
+        "MAE_diario": 6.684980053340541,
+        "RMSE_diario": 9.146072918157397,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.002777777777777778,
+        "sku_rmse_sobre_limite": [
+          "SKU-1007",
+          "SKU-1012"
+        ],
+        "ventanas": 1800,
+        "cumple_tolerancia": false,
+        "diferencia_MAE_vs_mean_28": 6.67562765383096,
+        "IC95_diferencia": [
+          5.710414890050597,
+          7.68618985391576
+        ],
+        "mejora_relativa": -0.353102166410151
+      },
+      "mean_28": {
+        "MAE_plazo": 18.905654761904763,
+        "WAPE_plazo": 0.18707048266145848,
+        "sesgo_plazo": -6.19843253968254,
+        "MAE_diario": 6.246808201058203,
+        "RMSE_diario": 8.92375161972371,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.005555555555555556,
+        "sku_rmse_sobre_limite": [],
+        "ventanas": 1800,
+        "cumple_tolerancia": true
+      },
+      "random_forest": {
+        "MAE_plazo": 19.540780226727872,
+        "WAPE_plazo": 0.19335501650867823,
+        "sesgo_plazo": -4.180930873699325,
+        "MAE_diario": 6.276735556312436,
+        "RMSE_diario": 8.890037462522226,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0005555555555555556,
+        "sku_rmse_sobre_limite": [],
+        "ventanas": 1800,
+        "cumple_tolerancia": true,
+        "diferencia_MAE_vs_mean_28": 0.6351254648231094,
+        "IC95_diferencia": [
+          0.1579226529096969,
+          1.1051010414832287
+        ],
+        "mejora_relativa": -0.033594470692593977
+      },
+      "ridge": {
+        "MAE_plazo": 19.839728362485356,
+        "WAPE_plazo": 0.19631309295465169,
+        "sesgo_plazo": 6.251423079207672,
+        "MAE_diario": 5.9697215928253256,
+        "RMSE_diario": 8.338386439559434,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0011111111111111111,
+        "sku_rmse_sobre_limite": [
+          "SKU-1007",
+          "SKU-1012"
+        ],
+        "ventanas": 1800,
+        "cumple_tolerancia": false,
+        "diferencia_MAE_vs_mean_28": 0.9340736005805977,
+        "IC95_diferencia": [
+          0.4715151076846584,
+          1.4036540670468263
+        ],
+        "mejora_relativa": -0.04940710133260092
+      }
+    },
+    "E3_caida": {
+      "decision_tree": {
+        "MAE_plazo": 27.263616894818906,
+        "WAPE_plazo": 0.3507326358681678,
+        "sesgo_plazo": 18.74249274406594,
+        "MAE_diario": 5.955437783920372,
+        "RMSE_diario": 7.6384692246012085,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0016666666666666668,
+        "sku_rmse_sobre_limite": [
+          "SKU-1007",
+          "SKU-1012"
+        ],
+        "ventanas": 1800,
+        "cumple_tolerancia": false,
+        "diferencia_MAE_vs_mean_28": 10.56698991069192,
+        "IC95_diferencia": [
+          9.399927231087908,
+          11.631825702113963
+        ],
+        "mejora_relativa": -0.6328817144167896
+      },
+      "mean_28": {
+        "MAE_plazo": 16.696626984126986,
+        "WAPE_plazo": 0.2147936576002614,
+        "sesgo_plazo": 5.829007936507937,
+        "MAE_diario": 5.378011904761903,
+        "RMSE_diario": 7.252194311113888,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0033333333333333335,
+        "sku_rmse_sobre_limite": [],
+        "ventanas": 1800,
+        "cumple_tolerancia": false
+      },
+      "random_forest": {
+        "MAE_plazo": 20.061788418745742,
+        "WAPE_plazo": 0.25808475667340147,
+        "sesgo_plazo": 12.365114513532482,
+        "MAE_diario": 5.1468805828810975,
+        "RMSE_diario": 6.6447831250661356,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0005555555555555556,
+        "sku_rmse_sobre_limite": [
+          "SKU-1012"
+        ],
+        "ventanas": 1800,
+        "cumple_tolerancia": false,
+        "diferencia_MAE_vs_mean_28": 3.365161434618755,
+        "IC95_diferencia": [
+          2.7333232109591954,
+          3.9678287781932986
+        ],
+        "mejora_relativa": -0.20154738066664118
+      },
+      "ridge": {
+        "MAE_plazo": 24.050589767761508,
+        "WAPE_plazo": 0.309398667681323,
+        "sesgo_plazo": 19.239475543473525,
+        "MAE_diario": 5.602836045686748,
+        "RMSE_diario": 7.109988951221123,
+        "tasa_subestimacion_mayor_stock_seguridad": 0.0005555555555555556,
+        "sku_rmse_sobre_limite": [
+          "SKU-1012"
+        ],
+        "ventanas": 1800,
+        "cumple_tolerancia": false,
+        "diferencia_MAE_vs_mean_28": 7.353962783634521,
+        "IC95_diferencia": [
+          6.809424961711438,
+          7.90191181988681
+        ],
+        "mejora_relativa": -0.44044601287587765
+      }
+    }
+  },
+  "decision_por_modelo": {
+    "ridge": {
+      "condiciones": {
+        "mejora_en_principal": false,
+        "mejora_en_otro_escenario": false,
+        "sin_empeorar_mas_del_limite": false,
+        "tolerancia_en_principal": false
+      },
+      "apto": false
+    },
+    "decision_tree": {
+      "condiciones": {
+        "mejora_en_principal": false,
+        "mejora_en_otro_escenario": false,
+        "sin_empeorar_mas_del_limite": false,
+        "tolerancia_en_principal": false
+      },
+      "apto": false
+    },
+    "random_forest": {
+      "condiciones": {
+        "mejora_en_principal": false,
+        "mejora_en_otro_escenario": false,
+        "sin_empeorar_mas_del_limite": false,
+        "tolerancia_en_principal": true
+      },
+      "apto": false
+    }
+  },
+  "metodo_recomendado_para_reposicion": "mean_28",
+  "alcance_de_la_decision": "entorno sintético de la fase 6; no promueve modelos ni cambia la app",
+  "periodo_sintetico_sha256": "f208d34a82c1a419b98974c012d5de7af84acd971d469b4227fe1451d8fd2a85",
+  "paridad_con_app": true,
+  "periodo_reproducible": true,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "segundos": 32.0
+}

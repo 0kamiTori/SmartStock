@@ -1,0 +1,55 @@
+{
+  "etapa": "confirmacion",
+  "configuraciones": {
+    "A_global": {
+      "servicio_min_sku": 0.9526350109668623,
+      "sku_bajo_objetivo": [],
+      "valor_inventario_por_escenario": {
+        "E1_estable": 3874474.166666667,
+        "E2_crecimiento": 3595857.633333334,
+        "E3_caida": 4386684.216666667
+      },
+      "valor_inventario_medio": 3952338.6722222227
+    },
+    "A_por_sku": {
+      "servicio_min_sku": 0.8792646278946438,
+      "sku_bajo_objetivo": [
+        "SKU-1001",
+        "SKU-1007",
+        "SKU-1012"
+      ],
+      "valor_inventario_por_escenario": {
+        "E1_estable": 2752958.45,
+        "E2_crecimiento": 2515475.4,
+        "E3_caida": 3249506.2666666666
+      },
+      "valor_inventario_medio": 2839313.3722222224
+    },
+    "B_global": {
+      "servicio_min_sku": 0.8780272229096694,
+      "sku_bajo_objetivo": [
+        "SKU-1007"
+      ],
+      "valor_inventario_por_escenario": {
+        "E1_estable": 3329335.2,
+        "E2_crecimiento": 3225997.5,
+        "E3_caida": 3522304.333333333
+      },
+      "valor_inventario_medio": 3359212.3444444444
+    },
+    "B_por_sku": {
+      "servicio_min_sku": 0.8780272229096694,
+      "sku_bajo_objetivo": [
+        "SKU-1007"
+      ],
+      "valor_inventario_por_escenario": {
+        "E1_estable": 2331600.5666666664,
+        "E2_crecimiento": 2239211.9583333335,
+        "E3_caida": 2520404.2416666667
+      },
+      "valor_inventario_medio": 2363738.9222222227
+    }
+  },
+  "decision_A": "global",
+  "decision_B": "ninguna"
+}

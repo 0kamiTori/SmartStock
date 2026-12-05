@@ -1,0 +1,47 @@
+{
+  "parte": "A_hibrido",
+  "sku_intermitentes": [
+    "SKU-1006",
+    "SKU-1007",
+    "SKU-1012"
+  ],
+  "escenarios": {
+    "E1_estable": {
+      "MAE_mean_28": 16.336964285714284,
+      "MAE_hibrido": 16.14757023519065,
+      "WAPE_hibrido": 0.1743620246515724,
+      "mejora_relativa": 0.011592976957735628,
+      "IC95_diferencia": [
+        -0.42654429443186836,
+        0.032753171558988166
+      ]
+    },
+    "E2_crecimiento": {
+      "MAE_mean_28": 18.005753968253966,
+      "MAE_hibrido": 18.486048438769448,
+      "WAPE_hibrido": 0.18388588917506662,
+      "mejora_relativa": -0.026674499238537246,
+      "IC95_diferencia": [
+        0.26360663770643183,
+        0.7055692387214907
+      ]
+    },
+    "E3_caida": {
+      "MAE_mean_28": 16.72636904761905,
+      "MAE_hibrido": 17.4779270472003,
+      "WAPE_hibrido": 0.22330143082726253,
+      "mejora_relativa": -0.044932525250495625,
+      "IC95_diferencia": [
+        0.5127701483051654,
+        0.9908880315742791
+      ]
+    }
+  },
+  "condiciones": {
+    "mejora_en_E1": false,
+    "mejora_en_E2_o_E3": false,
+    "sin_empeorar_mas_de_10": true,
+    "WAPE_E1_<=_20": true
+  },
+  "apto": false
+}

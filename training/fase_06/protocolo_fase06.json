@@ -1,0 +1,58 @@
+{
+  "fase": "06",
+  "version": "1.0",
+  "congelado": "2026-12-04, antes de generar el período sintético y antes de cualquier evaluación",
+  "objetivo": "Comparar Ridge, árbol CART y Random Forest frente a la referencia mean_28 en un período sintético nuevo, usando el consumo durante el plazo de reposición, que es lo que usa la sugerencia de pedido.",
+  "origen_de_la_tolerancia": "Propuesta por Claude a petición del usuario (04/12/2026). Calibrada con validación retrospectiva, no acordada con un responsable de inventario.",
+  "datos": {
+    "tipo": "sintético, generado por generar_periodo_sintetico.py",
+    "calibracion": "solo días de diseño (entrenamiento + validación) hasta 2026-09-09; el test original no se usa",
+    "periodo": "2026-10-10 a 2027-01-07 (90 días), continuando la serie real que termina el 2026-10-09",
+    "escenarios": {
+      "E1_estable": "multiplicador 1",
+      "E2_crecimiento": "multiplicador lineal de 1,00 a 1,25",
+      "E3_caida": "multiplicador 1 los primeros 30 días y 0,70 después"
+    },
+    "replicas_por_escenario": 30,
+    "semillas": "6000 + 100*indice_escenario + replica (indices 0,1,2)"
+  },
+  "modelos": {
+    "candidatos": ["ridge", "decision_tree", "random_forest"],
+    "referencia": "mean_28",
+    "ajuste": "modelos activos sin reentrenar (ajustados hasta 2026-08-10), como los usa la aplicación"
+  },
+  "origenes": ["2026-10-09", "2026-10-23", "2026-11-06", "2026-11-20", "2026-12-04"],
+  "horizonte_dias": 30,
+  "protocolo_pronostico": "origen fijo; los rezagos posteriores al origen usan predicciones, nunca ventas futuras",
+  "metrica_principal": "MAE del consumo acumulado durante el plazo nominal de cada SKU (3-15 días), en unidades por ventana",
+  "metricas_secundarias": ["WAPE de consumo en plazo", "sesgo de consumo en plazo", "MAE y RMSE diarios a 30 días", "tasa de ventanas con subestimación mayor que el stock de seguridad"],
+  "tolerancias": {
+    "WAPE_plazo_max": 0.20,
+    "z_servicio": 1.645,
+    "RMSE_plazo_por_SKU_max": "stock_seguridad / 1.645",
+    "justificacion": "En validación, mean_28 tuvo WAPE 13,3 % (MAE 11,26 en 36 ventanas); 20 % deja margen para un período menos estable. Con el stock de seguridad actual, si el error de consumo en plazo tiene desviación <= SS/1,645 se cubre aproximadamente el 95 % de los ciclos (aproximación normal)."
+  },
+  "regla_decision": {
+    "escenario_principal": "E1_estable",
+    "mejora_minima": 0.05,
+    "empeoramiento_maximo": 0.10,
+    "texto": "Un candidato es apto para sustituir a mean_28 en reposición si: (a) en E1 reduce el MAE de consumo en plazo al menos 5 % y el IC95 % bootstrap de la diferencia por réplica queda por debajo de 0; (b) cumple lo mismo en E2 o en E3; (c) no empeora más de 10 % en ningún escenario; (d) en E1 cumple WAPE <= 20 % y RMSE por SKU <= SS/1,645 en los 12 SKU. Si hay varios aptos, se elige el de mayor mejora en E1. Si ninguno es apto, se mantiene mean_28."
+  },
+  "semilla_bootstrap": 6999,
+  "no_ajuste_posterior": "No se cambian generador, escenarios, tolerancias ni regla después de ver resultados. Si se corrige un error de programación, se documenta y se vuelve a fijar el protocolo con una versión nueva.",
+  "efecto_en_la_aplicacion": "Ninguno automático. Cambiar el método por defecto de la app exige aprobación explícita del usuario y conservar la versión anterior.",
+  "limitaciones": [
+    "Los datos son sintéticos: el resultado depende de los supuestos del generador (nivel estable por SKU, patrón semanal fijo, ventas binomiales negativas independientes día a día). No es evidencia empresarial.",
+    "Un generador sin autocorrelación favorece a métodos que promedian (como mean_28); un generador con dinámica más rica podría favorecer a los modelos con rezagos.",
+    "Los orígenes de una misma réplica se solapan parcialmente; la incertidumbre se estima entre réplicas independientes, no entre ventanas.",
+    "La tolerancia por SKU usa el stock de seguridad del catálogo, cuya fecha de vigencia se desconoce.",
+    "El primer origen (2026-10-09) usa como historia el período del test original; solo como entrada del pronóstico, no para evaluar."
+  ],
+  "huellas": {
+    "generar_periodo_sintetico.py": "08740af00e4667ce5d78137b177e78a62d8a30e8c6db7ffadbbbc18b5d0c16bd",
+    "evaluar_fase06.py": "9a1a2d2898783463034650a24eac5264ab8770207e644f018ae0b1e4e03b71ef",
+    "models/ridge.json": "b54bf17a3839d03addbff0cb63c026424382f977d27f47cfa25d997a84e70ffe",
+    "models/decision_tree.json": "878ac6113f688040ab2cd6d6521ac09e4864e3c297f38947dc98ade7fe4df901",
+    "models/random_forest.json": "7742931a01350fed9523d361e68ab396816dac0fd6af362968b6fa8a85091158"
+  }
+}

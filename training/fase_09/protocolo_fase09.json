@@ -1,0 +1,65 @@
+{
+  "fase": "09",
+  "version": "1.0",
+  "congelado": "2026-12-04, antes de generar la demanda de la fase 9 y antes de simular",
+  "objetivo": "Elegir el multiplicador k del stock de seguridad que se aplicará en la app (cambio aprobado por el usuario el 04/12/2026), con los datos operativos confirmados por el usuario.",
+  "datos_del_usuario": {
+    "objetivo": "90 % de tasa de servicio en CADA producto",
+    "revision": "pedidos cada 3 a 5 días",
+    "llegada": "t+L (el día del plazo)",
+    "aprobacion": "el usuario aprueba cambiar el stock de seguridad por defecto de la app"
+  },
+  "metodo_pronostico": "mean_28 (vigente para reposición desde la fase 6)",
+  "politicas": {
+    "A_actual": "pedido = max(0, techo(consumo_en_L_días + k*SS - stock - pendientes)); la que se ajusta en la app",
+    "B_plazo_mas_revision": "igual pero el consumo cubre L + días hasta la siguiente revisión; solo informativa, no se implementa sin aprobación aparte"
+  },
+  "regimenes_de_revision": {
+    "R3": "cada 3 días",
+    "R4": "cada 4 días",
+    "R5": "cada 5 días",
+    "R3a5": "intervalos aleatorios uniformes 3-5 días (semilla = semilla_demanda + 50000)"
+  },
+  "multiplicadores_k": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "demanda": {
+    "generador": "fase_06 sin cambios",
+    "escenarios": [
+      "E1_estable",
+      "E2_crecimiento",
+      "E3_caida"
+    ],
+    "replicas": 20,
+    "semillas_seleccion": "9000 + 100*escenario + replica",
+    "semillas_confirmacion": "9500 + 100*escenario + replica"
+  },
+  "metrica": "tasa de servicio por SKU = vendidas/demandadas sumando las 20 réplicas, días 16-90",
+  "regla_de_seleccion": "k elegido = menor k de la rejilla con el que, en la política A, los 12 SKU tienen tasa de servicio >= 0,90 en los 3 escenarios y los 4 regímenes (etapa de selección). Si ningún k lo cumple, no se cambia la app y se informa.",
+  "confirmacion": "Se simula solo el k elegido con semillas 9500+. Si algún SKU queda < 0,90, se informa y se propone el siguiente valor de la rejilla, sin aplicar automáticamente.",
+  "aplicacion_en_la_app": "multiplicador global k sobre safety_stock del catálogo en core.Store.forecast; versión anterior en versiones_previas/0.1.1; pruebas nuevas.",
+  "no_ajuste_posterior": "No se cambian rejilla, regímenes, escenarios ni regla después de ver resultados.",
+  "limitaciones": [
+    "Demanda sintética.",
+    "Un único k global sobreprotege a los SKU de alta venta.",
+    "Plazos sin variabilidad; sin lotes mínimos."
+  ],
+  "huellas": {
+    "training/fase_09/simular_revision_3a5.py": "d85cc69a223d468a21316e7df387f95ad1598fa9364b0320d9f99a12f9d0040f",
+    "training/fase_07/simular_politica.py": "b8f88e4e2330fe90b9e280e8d8959783c3f2bcbc11c146d0d2de24e6f6cf9e88",
+    "training/fase_06/generar_periodo_sintetico.py": "08740af00e4667ce5d78137b177e78a62d8a30e8c6db7ffadbbbc18b5d0c16bd",
+    "core.py": "fc918e9906172668749499a01736373949f62c5f14504979338dcfc36aed96af",
+    "data/lead_times.json": "29eb7df015e9b4017af4aa9bfa28695973d803882f5b6e8b1ae82155785e24e9",
+    "data/catalogo_parametros.csv": "375166653cdbf3e4ecd397b53f281dc557bbd60a6082d9bf5a3e18acd1d6d797"
+  }
+}

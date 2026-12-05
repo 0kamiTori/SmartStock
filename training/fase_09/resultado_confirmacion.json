@@ -1,0 +1,10 @@
+{
+  "etapa": "confirmacion",
+  "filas": 5760,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "k_min_cada_sku_90_A_actual": 1.25,
+  "k_min_cada_sku_90_B_plazo_mas_revision": 1.25,
+  "confirma": true
+}

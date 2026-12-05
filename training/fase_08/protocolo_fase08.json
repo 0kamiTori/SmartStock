@@ -1,0 +1,83 @@
+{
+  "fase": "08",
+  "version": "1.0",
+  "congelado": "2026-12-04, antes de generar la demanda de la fase 8 y antes de simular",
+  "objetivo": "Medir qué tamaño de stock de seguridad (k) necesita la fórmula de la app para una tasa de servicio de 90 %, con el supuesto de llegada corregido, y cuánto cambia si la revisión es semanal. No cambia la app.",
+  "datos_del_usuario": {
+    "objetivo_servicio": "90 % (respuesta del usuario, 04/12/2026)",
+    "llegada": "el pedido llega el día 7 cuando el plazo es 7 días: emitido al cierre del día t, disponible al inicio del día t+L (respuesta del usuario, 04/12/2026)"
+  },
+  "cambios_frente_a_fase_07": [
+    "llegada en t+L en vez de t+L+1",
+    "rejilla fina de k",
+    "revisión diaria y semanal",
+    "solo mean_28 (método vigente de reposición tras la fase 6) y random_forest (el aprendido más cercano)",
+    "semillas nuevas 8000+"
+  ],
+  "politica_simulada": {
+    "formula": "pedido = max(0, techo(consumo_en_plazo + k * stock_seguridad - stock - pendientes)); idéntica a core.Store.forecast con k = 1; se comprueba la paridad antes de simular",
+    "revision": {
+      "diaria": "cada cierre de día",
+      "semanal": "en el origen y luego cada 7 días; la fórmula de la app no añade los 7 días del ciclo de revisión, así que se espera menos servicio: se mide, no se corrige"
+    },
+    "multiplicadores_k": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "sin_restricciones": "sin max_stock, lote mínimo ni capacidad; se informa cuántos días se supera max_stock"
+  },
+  "demanda": {
+    "generador": "training/fase_06/generar_periodo_sintetico.py, sin cambios",
+    "escenarios": [
+      "E1_estable",
+      "E2_crecimiento",
+      "E3_caida"
+    ],
+    "replicas_por_escenario": 20,
+    "semillas": "8000 + 100*indice_escenario + replica",
+    "periodo": "2026-10-10 a 2027-01-07"
+  },
+  "supuestos": [
+    "Ventas perdidas; la app solo registra lo vendido (historia censurada).",
+    "Stock inicial = saldo real del 2026-10-09; sin pendientes.",
+    "Recepciones completas y puntuales; sin mermas.",
+    "Modelos activos sin reentrenar."
+  ],
+  "metricas": {
+    "periodo_medido": "días 16 a 90",
+    "servicio": "tasa de servicio por unidades = vendidas / demanda (agregada 12 SKU por réplica); además servicio por SKU y proporción de días-SKU con faltante",
+    "inventario": "inventario promedio al cierre en unidades y valor (unit_cost del catálogo, sintético)",
+    "pedidos": "número de pedidos",
+    "incertidumbre": "media y percentiles 2,5-97,5 % entre réplicas"
+  },
+  "regla_de_lectura": {
+    "objetivo": 0.9,
+    "k_min_media": "menor k de la rejilla cuya tasa de servicio media es >= 0,90 en los tres escenarios",
+    "k_min_robusto": "menor k cuyo percentil 2,5 % entre réplicas es >= 0,90 en los tres escenarios",
+    "texto": "Se informan ambos por revisión y método. Es una referencia para el responsable del inventario; cambiar el k por defecto de la app exige aprobación explícita y conservar la versión anterior."
+  },
+  "no_ajuste_posterior": "No se cambian supuestos, rejilla, escenarios, métricas ni regla después de ver resultados. Correcciones de programación se documentan con una versión nueva del protocolo.",
+  "limitaciones": [
+    "Demanda sintética: el resultado depende del generador.",
+    "Un 90 % agregado puede esconder SKU por debajo; por eso se guarda el servicio por SKU.",
+    "La revisión semanal se simula con la fórmula actual, que no está pensada para ese ciclo.",
+    "Sin costo de faltante ni costo de mantener con período conocido."
+  ],
+  "huellas": {
+    "training/fase_08/simular_sensibilidad.py": "63a739fbc33d34fd65c66f43b92794cd380539ac6a378ba157ba707e75a5d915",
+    "training/fase_07/simular_politica.py": "b8f88e4e2330fe90b9e280e8d8959783c3f2bcbc11c146d0d2de24e6f6cf9e88",
+    "training/fase_06/generar_periodo_sintetico.py": "08740af00e4667ce5d78137b177e78a62d8a30e8c6db7ffadbbbc18b5d0c16bd",
+    "core.py": "fc918e9906172668749499a01736373949f62c5f14504979338dcfc36aed96af",
+    "models/random_forest.json": "7742931a01350fed9523d361e68ab396816dac0fd6af362968b6fa8a85091158",
+    "data/lead_times.json": "29eb7df015e9b4017af4aa9bfa28695973d803882f5b6e8b1ae82155785e24e9",
+    "data/catalogo_parametros.csv": "375166653cdbf3e4ecd397b53f281dc557bbd60a6082d9bf5a3e18acd1d6d797"
+  }
+}

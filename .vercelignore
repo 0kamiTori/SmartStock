@@ -1,0 +1,9 @@
+.venv
+runtime
+__pycache__
+training
+versiones_previas
+docs
+tests.py
+tests_consistencia.py
+*.md

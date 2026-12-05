@@ -1,0 +1,76 @@
+{
+  "fase": "10",
+  "version": "1.0",
+  "congelado": "2026-12-04, antes de generar la demanda de la fase 10 y antes de evaluar",
+  "autorizacion": "El usuario pidió realizar las tres mejoras opcionales (04/12/2026: 'Realizar todo eso'). Cada una entra en la app solo si cumple su regla.",
+  "parte_A_hibrido": {
+    "metodo": "mean_28 para SKU intermitentes y random_forest para el resto",
+    "regla_intermitencia": "ADI (días / días con venta) > 1,32 en datos de diseño hasta 2026-09-09 (criterio Syntetos-Boylan)",
+    "sku_intermitentes_esperados": [
+      "SKU-1006",
+      "SKU-1007",
+      "SKU-1012"
+    ],
+    "datos": "3 escenarios × 30 réplicas, semillas 12200 + 100*escenario + réplica; orígenes 09/10, 23/10, 06/11, 20/11, 04/12; consumo en plazo",
+    "regla": {
+      "mejora_minima": 0.05,
+      "empeoramiento_maximo": 0.1,
+      "texto": "Igual a la fase 6 frente a mean_28: mejora >= 5 % con IC95 % < 0 en E1 y en E2 o E3, sin empeorar > 10 % en ningún escenario, WAPE E1 <= 20 %."
+    },
+    "efecto": "Si es apto, se añade a la app como método seleccionable 'híbrido'; el método por defecto para reposición sigue siendo mean_28 porque el k está calibrado con él."
+  },
+  "parte_B_politicas": {
+    "metodo_pronostico": "mean_28",
+    "politicas": {
+      "A": "fórmula actual: consumo en L días + k*SS - stock - pendientes",
+      "B": "consumo en L + días hasta la siguiente revisión + k*SS - stock - pendientes"
+    },
+    "configuraciones": [
+      "A_global",
+      "A_por_sku",
+      "B_global",
+      "B_por_sku"
+    ],
+    "regimenes": [
+      "R3",
+      "R4",
+      "R5",
+      "R3a5"
+    ],
+    "multiplicadores_k": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "datos": "3 escenarios × 20 réplicas; selección semillas 12000+, confirmación 12500+; llegada t+L; días medidos 16-90",
+    "seleccion": "k_global = menor k con los 12 SKU >= 90 % en todos los escenarios y regímenes; k_por_sku = para cada SKU, menor k con ese SKU >= 90 % en todos los escenarios y regímenes",
+    "confirmacion_y_decision": "Con semillas nuevas: una configuración pasa si los 12 SKU quedan >= 90 % en todos los casos. Por política se adopta 'por_sku' si pasa y su valor de inventario medio es <= 95 % del global (o el global no pasa); si no, 'global' si pasa; si ninguna pasa, no se cambia la app.",
+    "efecto": "A: la configuración adoptada sustituye al multiplicador global 1,25 de la app. B: modo opcional cuando el usuario indica los días hasta el próximo pedido; sin ese dato la app usa A."
+  },
+  "no_ajuste_posterior": "No se cambian reglas, rejillas, escenarios ni semillas después de ver resultados.",
+  "limitaciones": [
+    "Datos sintéticos del mismo generador usado en fases anteriores.",
+    "El k por SKU se ajusta a ese generador; puede sobreajustarse.",
+    "Partes A y B se evalúan por separado."
+  ],
+  "huellas": {
+    "training/fase_10/evaluar_mejoras.py": "ce4fd044bfa62597cf2b4b0db828a337c2e847a7ac22754d019623d9893f1ab9",
+    "training/fase_07/simular_politica.py": "b8f88e4e2330fe90b9e280e8d8959783c3f2bcbc11c146d0d2de24e6f6cf9e88",
+    "training/fase_06/evaluar_fase06.py": "9a1a2d2898783463034650a24eac5264ab8770207e644f018ae0b1e4e03b71ef",
+    "training/fase_06/generar_periodo_sintetico.py": "08740af00e4667ce5d78137b177e78a62d8a30e8c6db7ffadbbbc18b5d0c16bd",
+    "core.py": "a908e68f314b5cdb53a0b6718e31c63d913936e3ae5dedd26e77d5e2b1f68726",
+    "models/random_forest.json": "7742931a01350fed9523d361e68ab396816dac0fd6af362968b6fa8a85091158",
+    "data/lead_times.json": "29eb7df015e9b4017af4aa9bfa28695973d803882f5b6e8b1ae82155785e24e9",
+    "data/catalogo_parametros.csv": "375166653cdbf3e4ecd397b53f281dc557bbd60a6082d9bf5a3e18acd1d6d797",
+    "data/serie_diaria_sku.csv": "036e9a1948faec7504438abf4db23f558a159c0b6e8b0df7b1a062b2b84b222b",
+    "training/datos_preparados/serie_diaria_sku.csv": "036e9a1948faec7504438abf4db23f558a159c0b6e8b0df7b1a062b2b84b222b"
+  }
+}
