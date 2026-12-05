@@ -64,3 +64,23 @@ En cada URL: la lista muestra 12 productos con stock al 03/12/2026; **Generar** 
 - Se mantienen las defensas: dominio permitido (Host), mismo origen en POST (Origin), límite de tamaño, CSP.
 - Neon gratuito: 0,5 GB, suficiente (la base ocupa < 5 MB).
 - Vercel: la primera petición tras un rato sin uso tarda unos segundos (arranque en frío más conexión a Neon).
+
+## Cuentas de usuario (desde 0.3.0)
+
+La app exige inicio de sesión. Las cuentas viven en la base (Neon), así que valen igual en Render y en Vercel. Para crearlas o cambiar contraseñas desde tu equipo:
+
+```
+set DATABASE_URL=<cadena de Neon>
+.venv\Scripts\python auth.py crear USUARIO "Nombre visible" consulta|auditor|aprobador
+.venv\Scripts\python auth.py clave USUARIO
+.venv\Scripts\python auth.py listar
+```
+
+No definas `SMARTSTOCK_DEMO_USERS` en Render ni en Vercel: crea cuentas con contraseñas conocidas y es solo para uso local.
+
+## Respaldo
+
+- Desde la app (aprobador): "Seguridad y respaldo" → "Descargar respaldo" (sin usuarios).
+- Completo, por consola: `python respaldo.py exportar respaldo.json --con-usuarios` (con `DATABASE_URL`). Guárdalo fuera del repositorio: contiene los hash de las contraseñas.
+- Restaurar en una base vacía: `python respaldo.py restaurar respaldo.json postgresql://…` (o una carpeta nueva para SQLite). Nunca sobrescribe una base con datos.
+- Neon conserva además el historial para restaurar la base a un instante pasado (panel de Neon → Restore).

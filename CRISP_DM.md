@@ -22,6 +22,7 @@ Salida: datos versionados y huellas de historia. Cierre: pruebas de integridad y
 Se integran los modelos existentes: Ridge alpha10; CART profundidad5/hoja10; bosque80/profundidad7/hoja8/4variables/semilla42. Se mantiene mean28 como referencia. Los pesos activos corresponden al corte 10/08/2026 y no se modifican durante inferencia.
 Los pronósticos recursivos incorporan sus propias salidas después del origen. No usan ventas futuras. El promedio de 28 días se fija al origen para los 30 días. La UI ofrece una elección explícita, sin afirmar que un método gane todos los objetivos.
 El entrenamiento reproducible queda separado del servidor. Parámetros y resultados se guardan en archivos, con semillas y dependencia NumPy/pandas. Cierre: reproducción, recarga y comparación con referencias sobre la misma muestra.
+Reproducción (05/12/2026): `training/reproduccion_2026-12-05/` volvió a ejecutar `entrenar_experimento_03.py` en una carpeta aparte; los modelos del corte 3 son idénticos byte a byte a los activos (mismo SHA-256) y las métricas publicadas coinciden en todos los decimales. Queda cerrada la condición "reproducir entrenamiento" de esta fase; los modelos activos no se modificaron.
 
 ## 5. Evaluación
 Se muestran MAE/RMSE diarios y MAE del consumo en plazo. Tres cortes solapados tienen 1.080 predicciones por método, 720 pares SKU-fecha únicos. Los resultados de la ampliación son retrospectivos. El test original se consumió comparando SBA y mean28; no volver a usarlo para seleccionar los modelos nuevos.
@@ -40,6 +41,7 @@ Implementado: servidor local, interfaz web adaptable, SQLite, importación, infe
 Demostración: 55 días sintéticos (10/10 a 03/12/2026) en `data/demo/`, importados en la base local con respaldo previo; error de consumo en plazo en esa demostración: mean_28 13,9 unidades (WAPE 14,6 %), bosque 15,3, Ridge 17,9, árbol 20,7.
 Para piloto: servidor HTTPS con autenticación, roles, respaldo/restauración, bitácora de cambios de datos/modelos, límites de uso y protección de información comercial. El servidor estándar incluido sirve para demostración local, no para producción.
 Monitorear fechas del último dato, días faltantes, error cuando llegue la venta real (la sección de seguimiento ya lo calcula), sesgo por SKU y cambios de distribución. Propuesta de cadencia: revisar calidad con cada importación y desempeño semanal; ajustar al volumen real. Reentrenar ante deterioro confirmado, no por calendario sin evidencia. Guardar modelo anterior y poder volver a él.
+Desde 0.3.0 (05/12/2026): despliegue en Render y Vercel con base Neon, inicio de sesión con roles (consulta, auditor, aprobador), separación de funciones en auditorías, registro de accesos y respaldo/restauración probados con los datos reales de la nube (`docs/evidencias/`). Sigue pendiente: piloto con datos reales, aceptación operativa y costos.
 CRISP-DM es iterativo: un fallo de calidad devuelve a preparación; un error de objetivo devuelve a negocio. El despliegue local no cierra la validación empresarial.
 
 ## Referencias

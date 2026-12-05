@@ -1,0 +1,65 @@
+{
+  "fecha": "2026-12-05T10:40:13.130908+00:00",
+  "origen": "Neon (PostgreSQL 18, base de la demostración en la nube)",
+  "respaldo": {
+    "tablas": {
+      "daily": {
+        "rows": 2451,
+        "sha256": "61266a69f4e84b3fb555326be86089b99280199fad6b9ed34db8558aa565908e"
+      },
+      "imports": {
+        "rows": 1,
+        "sha256": "eaec43988156d3168b057ae8f9ade12ed5a012dcb6f392732201f7ec97f9fd0f"
+      },
+      "forecasts": {
+        "rows": 0,
+        "sha256": "e831b6d572da9a70da09202f4429f6dc9ccdf721f04a8abbcb3da7f283172e6d"
+      },
+      "warehouses": {
+        "rows": 3,
+        "sha256": "1c588705c4ccfb2ec48f685da33a849fae6d6ae159f7796bb7a6167c8b4a91c6"
+      },
+      "bin_stock": {
+        "rows": 48,
+        "sha256": "e5936e9656ae0f9c6b182c74c0b4151ae5e071c2b098a19536f050679addb087"
+      },
+      "audits": {
+        "rows": 1,
+        "sha256": "567322c2a97247b2dce90a63e52bea4bb1fa7c7a46c58de847200a9378480dd0"
+      },
+      "audit_lines": {
+        "rows": 24,
+        "sha256": "09507ba41aae79a738ad0266c75ca16a4c1f965106e937b0ef6c2b68e178174f"
+      },
+      "movements": {
+        "rows": 0,
+        "sha256": "cf11531b3d79b0bcde3881aa41eda5c3ef54ee7884ff667ca89cd1c33249f054"
+      },
+      "users": {
+        "rows": 4,
+        "sha256": "3b8b6d0ece3a46cbe1a56a8e0275efc9dbbbe1a86e7dccadac76f75fdd62299c"
+      },
+      "auth_events": {
+        "rows": 4,
+        "sha256": "b70140f9db7681a273cd979e2fd11e31eadb08af699967a6d4c0eb2145d66568"
+      }
+    }
+  },
+  "verificacion_respaldo": true,
+  "destinos": {
+    "postgresql_vacio": {
+      "tablas_identicas": true,
+      "cadena_auditorias_ok": true,
+      "productos_identicos": true,
+      "seguimiento_identico": true
+    },
+    "sqlite_vacio": {
+      "tablas_identicas": true,
+      "cadena_auditorias_ok": true,
+      "productos_identicos": true,
+      "seguimiento_identico": true
+    }
+  },
+  "segundos": 11.7,
+  "resultado": true
+}

@@ -29,13 +29,16 @@ def text(v,name,maxlen=80,required=True):
     return v.strip()
 
 class Warehouses:
-    def __init__(self,store):
+    def __init__(self,store,seed=True):
         self.s=store;self.cfg=json.loads((store.root/'data/almacenes.json').read_text(encoding='utf-8'))
-        stocks={p['sku']:p['stock'] for p in store.products()}   # antes de abrir la transacción (SQLite no admite dos escrituras a la vez)
+        stocks={p['sku']:p['stock'] for p in store.products()} if seed else {}   # antes de abrir la transacción (SQLite no admite dos escrituras a la vez)
         with store.connect() as c:
             if store.database_url:c.execute('SELECT pg_advisory_xact_lock(?)',(20261206,))
             c.executescript(SCHEMA)
-            if not c.execute('SELECT COUNT(*) FROM warehouses').fetchone()[0]:self._seed(c,stocks)
+            # 0.3.0: usuario (login) que creó la auditoría, para la separación de funciones.
+            cols=[r[0] for r in c.execute("SELECT column_name FROM information_schema.columns WHERE table_name='audits'")] if store.database_url else [r[1] for r in c.execute('PRAGMA table_info(audits)')]
+            if 'created_by' not in cols:c.execute('ALTER TABLE audits ADD COLUMN created_by TEXT')
+            if seed and stocks and not c.execute('SELECT COUNT(*) FROM warehouses').fetchone()[0]:self._seed(c,stocks)
 
     def _seed(self,c,stocks):
         whs=self.cfg['almacenes'];skus=sorted(stocks)
@@ -135,8 +138,10 @@ class Warehouses:
                  'difference':t.get(s,0.0)-info[s]['stock_history']} for s in sorted(info)]
 
     # ---------- auditorías ----------
-    def create(self,data):
-        wid=text(data.get('warehouse_id'),'warehouse_id',20);auditor=text(data.get('auditor'),'Auditor')
+    def create(self,data,user=None):
+        # Con sesión, el auditor es el usuario autenticado (nombre y usuario quedan dentro de la huella al cerrar).
+        wid=text(data.get('warehouse_id'),'warehouse_id',20)
+        auditor=f"{user['name']} ({user['username']})" if user else text(data.get('auditor'),'Auditor')
         scope=text(data.get('scope','all'),'Alcance',40);blind=data.get('blind',True)
         if not isinstance(blind,bool):raise ValueError('blind debe ser verdadero o falso')
         tol=data.get('tolerance_pct',0)
@@ -151,8 +156,8 @@ class Warehouses:
             c.execute('BEGIN IMMEDIATE')
             if c.execute('SELECT COUNT(*) FROM audits WHERE warehouse_id=? AND status=?',(wid,STATUS_OPEN)).fetchone()[0]:
                 raise ValueError('Ya hay una auditoría abierta en este almacén. Ciérrala o anúlala primero.')
-            aid=c.execute('INSERT INTO audits(warehouse_id,created,auditor,scope,blind,tolerance,status,adjusted) VALUES(?,?,?,?,?,?,?,?)',
-                          (wid,now(),auditor,scope,int(blind),float(tol),STATUS_OPEN,0)).lastrowid
+            aid=c.execute('INSERT INTO audits(warehouse_id,created,auditor,scope,blind,tolerance,status,adjusted,created_by) VALUES(?,?,?,?,?,?,?,?,?)',
+                          (wid,now(),auditor,scope,int(blind),float(tol),STATUS_OPEN,0,user['username'] if user else None)).lastrowid
             stock={(l,s):q for l,s,q in c.execute('SELECT location,sku,qty FROM bin_stock WHERE warehouse_id=?',(wid,))}
             c.executemany('INSERT INTO audit_lines VALUES(?,?,?,?,?,?,?)',[(aid,x['location'],x['sku'],stock[(x['location'],x['sku'])],None,'',0) for x in items])
         return self.get(aid)
@@ -220,11 +225,12 @@ class Warehouses:
                 c.execute('UPDATE audit_lines SET counted=?,note=?,simulated=1 WHERE audit_id=? AND location=? AND sku=?',(float(max(0,q+d)),'Conteo simulado (sintético)',aid,loc,sku))
         return self.get(aid)
 
-    def void(self,aid,reason):
+    def void(self,aid,reason,user=None):
         reason=text(reason,'Motivo',200)
         with self.s.connect() as c:
             self._open_lines(c,aid)
-            c.execute('UPDATE audits SET status=?,closed=?,summary=? WHERE id=? AND status=?',(STATUS_VOID,now(),json.dumps({'void_reason':reason},ensure_ascii=False),aid,STATUS_OPEN))
+            info={'void_reason':reason,'voided_by':f"{user['name']} ({user['username']})" if user else None}
+            c.execute('UPDATE audits SET status=?,closed=?,summary=? WHERE id=? AND status=?',(STATUS_VOID,now(),json.dumps(info,ensure_ascii=False),aid,STATUS_OPEN))
         return self.get(aid)
 
     @staticmethod
@@ -248,13 +254,16 @@ class Warehouses:
         keys=['id','warehouse_id','created','auditor','scope','blind','tolerance','closed','approved_by','adjusted','summary','seq','prev_hash']
         return json.dumps({'header':dict(zip(keys,h)),'lines':[list(x) for x in lines]},sort_keys=True,ensure_ascii=False,separators=(',',':'))
 
-    def close(self,aid,apply_adjustments,approved_by=None):
+    def close(self,aid,apply_adjustments,approved_by=None,user=None):
         if not isinstance(apply_adjustments,bool):raise ValueError('apply_adjustments debe ser verdadero o falso')
-        approver=text(approved_by,'Aprobado por') if apply_adjustments else text(approved_by,'Aprobado por',80,False)
+        if user:approver=f"{user['name']} ({user['username']})"
+        else:approver=text(approved_by,'Aprobado por') if apply_adjustments else text(approved_by,'Aprobado por',80,False)
         info=self.product_info()
         with self.s.connect() as c:
             c.execute('BEGIN IMMEDIATE')          # serializa los cierres: la cadena de huellas no se bifurca
             self._open_lines(c,aid)
+            if user and c.execute('SELECT created_by FROM audits WHERE id=?',(aid,)).fetchone()[0]==user['username']:
+                raise ValueError('Separación de funciones: quien creó la auditoría no puede cerrarla ni aprobar sus ajustes. Debe hacerlo otro aprobador.')
             a=c.execute('SELECT warehouse_id,created,auditor,scope,blind,tolerance FROM audits WHERE id=?',(aid,)).fetchone()
             lines=c.execute('SELECT location,sku,system_qty,counted,note FROM audit_lines WHERE audit_id=? ORDER BY location,sku',(aid,)).fetchall()
             missing=sum(l[3] is None for l in lines)

@@ -91,3 +91,12 @@ Pestaña **Almacenes y auditoría** de la interfaz:
 - Exportación CSV de cada auditoría. Pruebas: `python tests_almacenes.py` (14).
 
 Los ajustes no cambian el histórico de ventas ni los modelos. No hay autenticación: el nombre del auditor y del aprobador es declarativo.
+
+## Acceso con usuario y rol, respaldo y reproducibilidad (0.3.0)
+
+- **Inicio de sesión obligatorio.** Roles: *consulta* (ver y pronosticar), *auditor* (además, crear y contar auditorías) y *aprobador* (además, cerrar, ajustar, importar, respaldar y ver accesos). Quien crea una auditoría no puede cerrarla.
+- **Cuentas:** `python auth.py crear USUARIO "Nombre" ROL` (pide la contraseña). Con `DATABASE_URL` actúa sobre Neon.
+- **Uso local de demostración:** `SMARTSTOCK_DEMO_USERS=1` crea `consulta`, `auditor` y `aprobador` con contraseñas conocidas (ver `auth.py`). **Nunca** activarlo en un despliegue público.
+- **Respaldo:** botón "Descargar respaldo" (aprobador) o `python respaldo.py exportar archivo.json --con-usuarios`; `verificar` comprueba las huellas; `restaurar archivo.json DESTINO` lo carga en una base vacía (carpeta nueva o URL PostgreSQL). Prueba con los datos de Neon: `docs/evidencias/prueba_restauracion_2026-12-05.json`. Neon ofrece además restauración a un instante pasado.
+- **Reproducción del entrenamiento:** `training/reproduccion_2026-12-05/` (modelos idénticos byte a byte a `models/`).
+- Pruebas: `tests.py` (16), `tests_consistencia.py` (3), `tests_almacenes.py` (14), `tests_seguridad.py` (10).

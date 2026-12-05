@@ -61,7 +61,8 @@ class _PgConn:
             if q.strip():self.execute(q)
 
 class Store:
-    def __init__(self,root,database_url=None):
+    def __init__(self,root,database_url=None,seed=True):
+        # seed=False: crea las tablas vacías (lo usa la restauración de respaldos).
         self.root=Path(root)
         # Base de datos: PostgreSQL (p. ej. Neon) si hay DATABASE_URL; si no, SQLite local (comportamiento 0.1.4).
         self.database_url=database_url if database_url is not None else os.environ.get('DATABASE_URL','')
@@ -75,7 +76,7 @@ class Store:
         with self.connect() as c:
             if self.database_url:c.execute('SELECT pg_advisory_xact_lock(?)',(20261205,))  # evita sembrar dos veces en arranques simultáneos
             c.executescript('CREATE TABLE IF NOT EXISTS daily(sku TEXT,date TEXT,sales REAL,stock REAL,PRIMARY KEY(sku,date)); CREATE TABLE IF NOT EXISTS forecasts(id INTEGER PRIMARY KEY,created TEXT,payload TEXT); CREATE TABLE IF NOT EXISTS imports(id INTEGER PRIMARY KEY,created TEXT,rows INTEGER,sha256 TEXT);')
-            if not c.execute('SELECT COUNT(*) FROM daily').fetchone()[0]:
+            if seed and not c.execute('SELECT COUNT(*) FROM daily').fetchone()[0]:
                 rows=[]
                 with (self.root/'data/serie_diaria_sku.csv').open(encoding='utf-8',newline='') as f:
                     for r in csv.DictReader(f):
@@ -90,7 +91,10 @@ class Store:
         if seed_demo:self.import_csv((self.root/'data/demo/ventas_sinteticas_2026-10-10_a_2026-12-03.csv').read_text(encoding='utf-8'))
         # 0.2.0: almacenes ficticios, inventario por ubicación y auditorías (módulo almacenes.py).
         from almacenes import Warehouses
-        self.wh=Warehouses(self)
+        self.wh=Warehouses(self,seed=seed)
+        # 0.3.0: usuarios, sesiones y roles (auth.py).
+        from auth import Auth
+        self.auth=Auth(self,seed=seed)
     @contextmanager
     def connect(self):
         if self.database_url:

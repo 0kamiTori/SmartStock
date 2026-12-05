@@ -35,3 +35,21 @@ Almacenes **ficticios** (`data/almacenes.json`) con inventario por ubicación. T
 | POST /api/audits/{id}/void | `{"reason":"..."}` anula una auditoría abierta. |
 
 IRA (exactitud del registro de inventario) = líneas cuyo |contado − sistema| ≤ tolerancia × sistema, entre líneas contadas. Los ajustes **no** modifican el histórico de ventas que usan los modelos.
+
+## Autenticación, roles y respaldo (desde 0.3.0)
+
+Todas las rutas `/api/*` exigen sesión, salvo `POST /api/login`; sin sesión responden **401**. Con sesión pero sin el rol necesario responden **403**.
+
+| Método y ruta | Rol mínimo | Qué hace |
+|---|---|---|
+| POST /api/login | — | `{"username":"…","password":"…"}`. Devuelve el usuario y la cookie `ss_session` (HttpOnly, SameSite=Strict, Secure en HTTPS, 8 horas). 5 fallos seguidos bloquean la cuenta 5 minutos. |
+| POST /api/logout | — | Borra la sesión. |
+| GET /api/session | consulta | Usuario de la sesión actual. |
+| POST /api/session/password | consulta | `{"current":"…","new":"…"}` (mín. 10 caracteres). Cierra todas las sesiones del usuario. |
+| GET de consulta (productos, pronósticos, almacenes, auditorías, kárdex…) y POST /api/forecast | consulta | Igual que antes. |
+| POST /api/audits, /counts, /simulate | auditor | El auditor es el usuario de la sesión (ya no se envía `auditor`). |
+| POST /api/audits/{id}/close y /void, POST /api/import | aprobador | El aprobador es el usuario de la sesión. **Separación de funciones:** quien creó la auditoría no puede cerrarla. |
+| GET /api/backup | aprobador | Respaldo JSON de todas las tablas con SHA-256 por tabla (sin usuarios ni sesiones). |
+| GET /api/users, GET /api/auth/events | aprobador | Usuarios (sin contraseñas) y registro de accesos. |
+
+Roles: consulta < auditor < aprobador. Las contraseñas se guardan como PBKDF2-HMAC-SHA256 (240.000 iteraciones, sal por usuario); de la sesión solo se guarda el SHA-256 del token. Gestión de cuentas: `python auth.py crear|listar|clave|desactivar`. Respaldo por consola: `python respaldo.py exportar|verificar|restaurar`.

@@ -1,0 +1,76 @@
+{
+  "fecha": "2026-12-05",
+  "comando": "python entrenar_experimento_03.py (en esta carpeta)",
+  "entorno": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "decision_tree": {
+    "arboles_identicos": true,
+    "variables_identicas": true,
+    "n_arboles": 1,
+    "sha256_activo": "878ac6113f688040ab2cd6d6521ac09e4864e3c297f38947dc98ade7fe4df901",
+    "sha256_reproducido": "878ac6113f688040ab2cd6d6521ac09e4864e3c297f38947dc98ade7fe4df901"
+  },
+  "random_forest": {
+    "arboles_identicos": true,
+    "variables_identicas": true,
+    "n_arboles": 80,
+    "sha256_activo": "7742931a01350fed9523d361e68ab396816dac0fd6af362968b6fa8a85091158",
+    "sha256_reproducido": "7742931a01350fed9523d361e68ab396816dac0fd6af362968b6fa8a85091158"
+  },
+  "metricas_diarias": {
+    "decision_tree": {
+      "MAE_publicado": 5.341581801052394,
+      "MAE_reproducido": 5.341581801052394,
+      "RMSE_publicado": 7.7201849371949285,
+      "RMSE_reproducido": 7.7201849371949285,
+      "coinciden": true
+    },
+    "mean_28": {
+      "MAE_publicado": 5.225992063613889,
+      "MAE_reproducido": 5.225992063613889,
+      "RMSE_publicado": 7.665801951292142,
+      "RMSE_reproducido": 7.665801951292142,
+      "coinciden": true
+    },
+    "random_forest": {
+      "MAE_publicado": 4.870447670717474,
+      "MAE_reproducido": 4.870447670717474,
+      "RMSE_publicado": 7.1462934221627075,
+      "RMSE_reproducido": 7.1462934221627075,
+      "coinciden": true
+    },
+    "ridge": {
+      "MAE_publicado": 4.912803341913915,
+      "MAE_reproducido": 4.912803341913915,
+      "RMSE_publicado": 7.061293549939251,
+      "RMSE_reproducido": 7.061293549939251,
+      "coinciden": true
+    }
+  },
+  "mae_en_plazo": {
+    "decision_tree": {
+      "publicado": 19.47882500125588,
+      "reproducido": 19.47882500125588,
+      "coinciden": true
+    },
+    "mean_28": {
+      "publicado": 11.25496031746032,
+      "reproducido": 11.25496031746032,
+      "coinciden": true
+    },
+    "random_forest": {
+      "publicado": 14.512738265147995,
+      "reproducido": 14.512738265147995,
+      "coinciden": true
+    },
+    "ridge": {
+      "publicado": 12.417931681450888,
+      "reproducido": 12.417931681450888,
+      "coinciden": true
+    }
+  },
+  "ridge_coincide_con_modelo_previo": true,
+  "todo_coincide": true
+}

@@ -1,5 +1,16 @@
 # Registro de desarrollo
 
+## 0.3.0 · 05/12/2026 — inicio de sesión y roles, respaldo y restauración probados, reproducción del entrenamiento
+
+- Nuevo `auth.py`: usuarios, contraseñas PBKDF2, sesiones en base de datos, bloqueo por intentos, roles consulta/auditor/aprobador, registro de accesos, gestión por consola.
+- `app.py`: todas las rutas /api exigen sesión y rol; cookies seguras; rutas de login, logout, cambio de contraseña, respaldo, usuarios y accesos.
+- `almacenes.py`: auditor y aprobador salen de la sesión; separación de funciones (quien crea no cierra); columna `created_by` con migración automática.
+- Nuevo `respaldo.py`: exportar/verificar/restaurar (SQLite y PostgreSQL), nunca sobrescribe. Restauración probada con los datos reales de Neon (`docs/evidencias/`).
+- `training/reproduccion_2026-12-05/`: el entrenamiento reproducido da modelos idénticos byte a byte a los activos y las mismas métricas.
+- `static/index.html`: pantalla de acceso, barra de usuario, cambio de contraseña, controles según rol y sección "Seguridad y respaldo".
+- Nuevo `tests_seguridad.py` (10). Corregido un defecto hallado por las pruebas: los intentos fallidos no se guardaban (la transacción se deshacía al lanzar el error).
+- Modelos, pesos, política de reposición y pronósticos sin cambios. Versión anterior: etiqueta `v0.2.0` y `versiones_previas/0.2.0/`.
+
 ## 0.2.0 · 05/12/2026 — almacenes ficticios y auditorías (ampliación de alcance aprobada por el usuario)
 
 - Nuevo `almacenes.py` y `data/almacenes.json`: inventario por ubicación en 3 almacenes ficticios, ABC, cobertura, auditorías por conteo cíclico (a ciegas, tolerancia, simulación sintética), cierre con IRA y valor, ajustes con kárdex, conciliación y cadena de huellas SHA-256.

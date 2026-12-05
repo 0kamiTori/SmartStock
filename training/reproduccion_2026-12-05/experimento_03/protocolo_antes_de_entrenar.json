@@ -1,0 +1,57 @@
+{
+  "experiment": "03",
+  "status": "retrospective validation extension after original test consumed",
+  "parameters": {
+    "decision_tree": {
+      "depth": 5,
+      "leaf": 10,
+      "features_per_split": 24
+    },
+    "random_forest": {
+      "trees": 80,
+      "depth": 7,
+      "leaf": 8,
+      "features_per_split": 4,
+      "bootstrap": true,
+      "seed": 42
+    }
+  },
+  "hyperparameter_search": false,
+  "new_test_evaluated": false,
+  "target": "recorded sales forecasting",
+  "folds": [
+    {
+      "fold": 1,
+      "train_start": "2026-05-13",
+      "train_target_end": "2026-07-11",
+      "forecast_origin": "2026-07-11",
+      "validation_start": "2026-07-12",
+      "validation_end": "2026-08-10",
+      "horizon_days": 30,
+      "rule": "all_skus_same_dates; no_real_future_sales_in_recursive_forecasts; labels_end_lte_train_end"
+    },
+    {
+      "fold": 2,
+      "train_start": "2026-05-13",
+      "train_target_end": "2026-07-26",
+      "forecast_origin": "2026-07-26",
+      "validation_start": "2026-07-27",
+      "validation_end": "2026-08-25",
+      "horizon_days": 30,
+      "rule": "all_skus_same_dates; no_real_future_sales_in_recursive_forecasts; labels_end_lte_train_end"
+    },
+    {
+      "fold": 3,
+      "train_start": "2026-05-13",
+      "train_target_end": "2026-08-10",
+      "forecast_origin": "2026-08-10",
+      "validation_start": "2026-08-11",
+      "validation_end": "2026-09-09",
+      "horizon_days": 30,
+      "rule": "all_skus_same_dates; no_real_future_sales_in_recursive_forecasts; labels_end_lte_train_end"
+    }
+  ],
+  "implementation": "own NumPy CART and Random Forest; not scikit-learn",
+  "main_train_rows": 735,
+  "main_validation_rows": 360
+}

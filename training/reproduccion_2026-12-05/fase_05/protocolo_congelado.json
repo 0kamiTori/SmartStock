@@ -1,0 +1,77 @@
+{
+  "phase": "05",
+  "version": "1.0",
+  "frozen_at_utc": "2026-11-28T09:36:12.601359+00:00",
+  "business_objective": "estimate recorded consumption over nominal supplier lead time to support replenishment",
+  "primary_metric": "MAE_L: mean absolute error of sum of recorded sales over each SKU nominal lead time",
+  "unit": "units per SKU-origin lead-time window",
+  "weights": "equal weight per SKU-origin; not monetary",
+  "lead_time_days_by_sku": {
+    "SKU-1001": 7,
+    "SKU-1002": 10,
+    "SKU-1009": 8,
+    "SKU-1003": 4,
+    "SKU-1004": 5,
+    "SKU-1005": 12,
+    "SKU-1010": 5,
+    "SKU-1012": 11,
+    "SKU-1006": 9,
+    "SKU-1007": 15,
+    "SKU-1008": 6,
+    "SKU-1011": 3
+  },
+  "lead_time_provenance": "supplied expected_lead_time_days; scenario parameter, historical availability unknown",
+  "candidate": "sba_alpha_01",
+  "reference": "mean_28",
+  "selection_rule": "minimum validation MAE_L within learned candidates and within references; tie by RMSE_L then name",
+  "candidate_parameters": {
+    "ridge_alpha": 10.0,
+    "croston_alpha": 0.1,
+    "sba_multiplier": 0.95
+  },
+  "fit_end": "2026-09-09",
+  "forecast_origin": "2026-09-09",
+  "forecast_start": "2026-09-10",
+  "forecast_end": "2026-10-09",
+  "horizon_days": 30,
+  "fit_policy": "refit fixed parameters on all data available through 2026-09-09",
+  "validation_windows": 36,
+  "validation_overlaps": true,
+  "validation_candidate_MAE_L": 11.837983180060274,
+  "validation_reference_MAE_L": 11.254960317493335,
+  "primary_test_windows": 12,
+  "test_policy": "score only frozen candidate and reference, once; no selection using test",
+  "secondary_metrics": [
+    "RMSE_L",
+    "bias_L",
+    "daily_fixed_origin_MAE_and_RMSE",
+    "cumulative_7_15_30_day_MAE",
+    "conditional_no_replenishment_depletion_within_30_days",
+    "date_MAE_on_both_uncensored_cases"
+  ],
+  "relative_experimental_criterion": "candidate MAE_L strictly lower than frozen reference MAE_L, with 12 valid SKU forecasts",
+  "business_absolute_error_tolerance": "not provided; no business acceptance inferred",
+  "operational_scenario": {
+    "initial_stock": "ending balance on 2026-09-09",
+    "receipts": 0,
+    "scrap": 0,
+    "transfers": 0,
+    "consumption": "held-out recorded sales used as exogenous demand proxy; not observed stockouts",
+    "censoring": "no depletion within 30 days is censored; never encoded as day 31",
+    "date_error_population": "only SKU where proxy and prediction both deplete; report denominator and misses"
+  },
+  "no_post_test_tuning": true,
+  "pretest_evidence_sha256": {
+    "validation_predictions": "aefb16e287d310912fc99ce90a5816179f9f0770db6480f3308ebce54d2a7777",
+    "supplier_parameters": "b50501972453d61740992e0c665601a27c1d85d2de4fcce9bd36214a364f44ac",
+    "modeling_dataset": "4854478b6ba30eeb7d35cfb62f3cef15cfd5f91665af92843f8e1cfc15c7f753",
+    "daily_series": "036e9a1948faec7504438abf4db23f558a159c0b6e8b0df7b1a062b2b84b222b"
+  },
+  "limitations": [
+    "synthetic source data",
+    "short holdout: 12 SKU from one origin",
+    "nominal lead times are fixed scenarios, not measured future deliveries",
+    "recorded sales do not identify lost demand",
+    "no economic or actual stockout reduction measured"
+  ]
+}

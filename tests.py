@@ -9,6 +9,9 @@ class Tests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
         for d in ['data','models']:shutil.copytree(Path(__file__).parent/d,self.root/d)
         self.s=Store(self.root)
+        # 0.3.0: las rutas /api exigen sesión. Usuario de prueba con el rol más alto.
+        self.s.auth.create_user('prueba','Usuario de prueba','aprobador','clave-de-prueba-1')
+        self.cookie='ss_session='+self.s.auth.login('prueba','clave-de-prueba-1')[0]
     def tearDown(self):self.tmp.cleanup()
     def test_products(self):self.assertEqual(len(self.s.products()),12)
     def test_four_models_finite(self):
@@ -81,7 +84,7 @@ class Tests(unittest.TestCase):
         try:
             def call(method,path,body=None,host=None):
                 c=http.client.HTTPConnection('127.0.0.1',http_srv.server_port)
-                headers={'Content-Type':'application/json'}
+                headers={'Content-Type':'application/json','Cookie':self.cookie}
                 if host:headers['Host']=host
                 c.request(method,path,body=None if body is None else json.dumps(body),headers=headers)
                 r=c.getresponse();r.read();c.close();return r.status
@@ -96,10 +99,11 @@ class Tests(unittest.TestCase):
         http=ThreadingHTTPServer(('127.0.0.1',0),make_handler(self.s));t=threading.Thread(target=http.serve_forever,daemon=True);t.start()
         try:
             base=f'http://127.0.0.1:{http.server_port}'
-            self.assertEqual(len(json.load(urllib.request.urlopen(base+'/api/products'))),12)
-            req=urllib.request.Request(base+'/api/forecast',data=json.dumps({'sku':'SKU-1001'}).encode(),headers={'Content-Type':'application/json'})
+            ck={'Cookie':self.cookie}
+            self.assertEqual(len(json.load(urllib.request.urlopen(urllib.request.Request(base+'/api/products',headers=ck)))),12)
+            req=urllib.request.Request(base+'/api/forecast',data=json.dumps({'sku':'SKU-1001'}).encode(),headers={'Content-Type':'application/json',**ck})
             self.assertEqual(len(json.load(urllib.request.urlopen(req))['days']),30)
-            req=urllib.request.Request(base+'/api/forecast',data=b'{}',headers={'Content-Type':'application/json','Origin':'https://example.com'})
+            req=urllib.request.Request(base+'/api/forecast',data=b'{}',headers={'Content-Type':'application/json','Origin':'https://example.com',**ck})
             with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(req)
             self.assertEqual(e.exception.code,403)
             self.assertIn('Pronóstico por producto',urllib.request.urlopen(base).read().decode())

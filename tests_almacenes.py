@@ -108,9 +108,12 @@ class Almacenes(unittest.TestCase):
 
     def test_http_routes(self):
         srv=ThreadingHTTPServer(('127.0.0.1',0),make_handler(self.s));t=threading.Thread(target=srv.serve_forever,daemon=True);t.start()
+        # 0.3.0: crea la auditoría un auditor y la cierra un aprobador distinto (separación de funciones).
+        self.s.auth.create_user('auditora','Auditora','auditor','clave-de-prueba-1');self.s.auth.create_user('jefe','Jefe','aprobador','clave-de-prueba-2')
+        aud='ss_session='+self.s.auth.login('auditora','clave-de-prueba-1')[0];jefe='ss_session='+self.s.auth.login('jefe','clave-de-prueba-2')[0];self.cookie=aud
         try:
             def call(method,path,body=None,host=None,origin=None):
-                c=http.client.HTTPConnection('127.0.0.1',srv.server_port);h={'Content-Type':'application/json'}
+                c=http.client.HTTPConnection('127.0.0.1',srv.server_port);h={'Content-Type':'application/json','Cookie':self.cookie}
                 if host:h['Host']=host
                 if origin:h['Origin']=origin
                 c.request(method,path,body=None if body is None else json.dumps(body),headers=h);r=c.getresponse();data=r.read();c.close()
@@ -121,6 +124,8 @@ class Almacenes(unittest.TestCase):
             st,a=call('POST','/api/audits',{'warehouse_id':'ALM-GIR','auditor':'Ana','scope':'all'});self.assertEqual(st,200)
             self.assertEqual(call('POST','/api/audits',{'warehouse_id':'ALM-GIR','auditor':'Ana'},origin='https://malo.example')[0],403)
             self.assertEqual(call('POST',f"/api/audits/{a['id']}/simulate",{})[0],200)
+            self.assertEqual(call('POST',f"/api/audits/{a['id']}/close",{'apply_adjustments':True})[0],403)   # el auditor no puede cerrar
+            self.cookie=jefe
             st,c=call('POST',f"/api/audits/{a['id']}/close",{'apply_adjustments':True,'approved_by':'Jefe'});self.assertEqual((st,c['status']),(200,'cerrada'))
             st,csvtext=call('GET',f"/api/audits/{a['id']}/export");self.assertEqual(st,200);self.assertIn(c['hash'],csvtext)
             self.assertEqual(call('POST',f"/api/audits/{a['id']}/close",{'apply_adjustments':False})[0],400)

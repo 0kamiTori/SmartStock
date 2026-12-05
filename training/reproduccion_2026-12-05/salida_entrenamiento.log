@@ -1,0 +1,151 @@
+{
+  "plan": {
+    "experiment": "03",
+    "status": "retrospective validation extension after original test consumed",
+    "parameters": {
+      "decision_tree": {
+        "depth": 5,
+        "leaf": 10,
+        "features_per_split": 24
+      },
+      "random_forest": {
+        "trees": 80,
+        "depth": 7,
+        "leaf": 8,
+        "features_per_split": 4,
+        "bootstrap": true,
+        "seed": 42
+      }
+    },
+    "hyperparameter_search": false,
+    "new_test_evaluated": false,
+    "target": "recorded sales forecasting",
+    "folds": [
+      {
+        "fold": 1,
+        "train_start": "2026-05-13",
+        "train_target_end": "2026-07-11",
+        "forecast_origin": "2026-07-11",
+        "validation_start": "2026-07-12",
+        "validation_end": "2026-08-10",
+        "horizon_days": 30,
+        "rule": "all_skus_same_dates; no_real_future_sales_in_recursive_forecasts; labels_end_lte_train_end"
+      },
+      {
+        "fold": 2,
+        "train_start": "2026-05-13",
+        "train_target_end": "2026-07-26",
+        "forecast_origin": "2026-07-26",
+        "validation_start": "2026-07-27",
+        "validation_end": "2026-08-25",
+        "horizon_days": 30,
+        "rule": "all_skus_same_dates; no_real_future_sales_in_recursive_forecasts; labels_end_lte_train_end"
+      },
+      {
+        "fold": 3,
+        "train_start": "2026-05-13",
+        "train_target_end": "2026-08-10",
+        "forecast_origin": "2026-08-10",
+        "validation_start": "2026-08-11",
+        "validation_end": "2026-09-09",
+        "horizon_days": 30,
+        "rule": "all_skus_same_dates; no_real_future_sales_in_recursive_forecasts; labels_end_lte_train_end"
+      }
+    ],
+    "implementation": "own NumPy CART and Random Forest; not scikit-learn",
+    "main_train_rows": 735,
+    "main_validation_rows": 360
+  },
+  "seconds": 7.424506902694702,
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "python": "3.12.16",
+  "main_daily": [
+    {
+      "model": "decision_tree",
+      "protocol": "daily_one_step",
+      "fold": 3,
+      "n": 360,
+      "MAE": 5.341581801052394,
+      "RMSE": 7.7201849371949285,
+      "bias": -0.44394320193141174
+    },
+    {
+      "model": "mean_28",
+      "protocol": "daily_one_step",
+      "fold": 3,
+      "n": 360,
+      "MAE": 5.225992063613889,
+      "RMSE": 7.665801951292142,
+      "bias": -0.12718253953055558
+    },
+    {
+      "model": "random_forest",
+      "protocol": "daily_one_step",
+      "fold": 3,
+      "n": 360,
+      "MAE": 4.870447670717474,
+      "RMSE": 7.1462934221627075,
+      "bias": -0.5615358933086523
+    },
+    {
+      "model": "ridge",
+      "protocol": "daily_one_step",
+      "fold": 3,
+      "n": 360,
+      "MAE": 4.912803341913915,
+      "RMSE": 7.061293549939251,
+      "bias": 0.023879885988026317
+    }
+  ],
+  "all_daily": [
+    {
+      "model": "decision_tree",
+      "protocol": "daily_one_step",
+      "fold": "ALL",
+      "n": 1080,
+      "MAE": 5.358265394653899,
+      "RMSE": 7.526200486882619,
+      "bias": 0.03967599961942825
+    },
+    {
+      "model": "mean_28",
+      "protocol": "daily_one_step",
+      "fold": "ALL",
+      "n": 1080,
+      "MAE": 5.034821428722223,
+      "RMSE": 7.0610441127357655,
+      "bias": -0.10042989421481488
+    },
+    {
+      "model": "random_forest",
+      "protocol": "daily_one_step",
+      "fold": "ALL",
+      "n": 1080,
+      "MAE": 4.694783332377416,
+      "RMSE": 6.599467480350723,
+      "bias": -0.285995096154174
+    },
+    {
+      "model": "ridge",
+      "protocol": "daily_one_step",
+      "fold": "ALL",
+      "n": 1080,
+      "MAE": 4.734527234535315,
+      "RMSE": 6.521143727800997,
+      "bias": 0.20609236780582985
+    }
+  ],
+  "lead_MAE": {
+    "decision_tree": 19.47882500125588,
+    "mean_28": 11.25496031746032,
+    "random_forest": 14.512738265147995,
+    "ridge": 12.417931681450888
+  },
+  "leakage_checks_passed": true,
+  "serialization_roundtrip_passed": true,
+  "algorithm_sanity_checks_passed": true,
+  "ridge_matches_prior_model": true,
+  "unique_validation_sku_days": 720,
+  "test_reused": false
+}

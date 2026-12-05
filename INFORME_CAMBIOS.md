@@ -513,3 +513,44 @@ Decisión según la regla:
 - Los informes de `docs/entrega` (Cascada fases 3 a 5) describen la 0.1.4: no incluyen este módulo.
 
 **Siguiente paso.** Verificar Render y Vercel con la 0.2.0; actualizar los informes de entrega si el módulo debe sustentarse.
+
+## Entrada 12 — 05/12/2026 — Versión 0.3.0: inicio de sesión y roles, respaldo probado y reproducción del entrenamiento
+
+**Problema.** El RAG (SS-12, punto 6) pide autenticación, roles, respaldo y restauración probados antes de publicar el servidor, y la app ya era pública: cualquiera podía crear y cerrar auditorías con un nombre inventado. Además, la fase de Modelado (SS-03) seguía abierta en "reproducir entrenamiento". El usuario pidió hacer los puntos 5, 6 y 7 y luego actualizar los documentos y el guion.
+
+**Archivos afectados.**
+- Nuevos: `auth.py`, `respaldo.py`, `tests_seguridad.py`, `training/reproduccion_2026-12-05/` (copia de entradas, salidas, `comparar_con_activos.py`, `resultado_comparacion.json`) y `docs/evidencias/prueba_restauracion_2026-12-05.json`.
+- Modificados: `app.py`, `core.py`, `almacenes.py`, `static/index.html`, `tests.py` y `tests_almacenes.py` (inician sesión), `vercel.json`, `README.md`, `API.md`, `DESPLIEGUE.md`, `CRISP_DM.md`, `CAMBIOS.md`, `VERIFICACION.json`.
+- Versión anterior: etiqueta `v0.2.0` y `versiones_previas/0.2.0/`.
+
+**Solución.**
+- *Punto 5, acceso:* contraseñas PBKDF2-HMAC-SHA256 (240.000 iteraciones, sal por usuario); sesión con token aleatorio en cookie HttpOnly, SameSite=Strict y Secure en HTTPS, guardada como SHA-256 en la base y válida 8 horas; bloqueo de 5 minutos tras 5 fallos; roles jerárquicos consulta < auditor < aprobador; registro de accesos. En auditorías, el auditor y el aprobador salen de la sesión y quedan dentro de la huella; quien crea una auditoría no puede cerrarla (separación de funciones).
+- *Punto 6, respaldo:* exportación JSON con SHA-256 por tabla; verificación; restauración solo en bases vacías, con ajuste de los contadores de id en PostgreSQL. Descarga desde la app sin usuarios; por consola, opcionalmente con usuarios.
+- *Punto 7, reproducción:* se ejecutó el entrenamiento en una carpeta aparte, sin tocar `models/`.
+- *En la nube:* tablas nuevas y columna `created_by` aplicadas en Neon; creadas 4 cuentas (jurado/consulta, auditor, aprobador, supervisor/aprobador) con contraseñas aleatorias que no se guardan en el repositorio.
+
+**Efecto esperado.** Solo usuarios con cuenta acceden. Cada acción queda atribuida a una persona real. La base se puede respaldar y restaurar. El entrenamiento es reproducible. Pronósticos, modelos y política de reposición no cambian.
+
+**Pruebas ejecutadas y resultados medidos.**
+- `tests.py` 16/16, `tests_consistencia.py` 3/3, `tests_almacenes.py` 14/14 y `tests_seguridad.py` 10/10:
+  - contraseña nunca en claro y sal distinta por usuario;
+  - inicio de sesión correcto y fallido;
+  - bloqueo y desbloqueo; caducidad y cierre de sesión;
+  - roles; cambio de contraseña que cierra sesiones;
+  - separación de funciones; registro de accesos;
+  - respaldo y restauración idénticos, sin sobrescribir y con detección de alteraciones;
+  - HTTP con 401/403, cookies y respaldo por rol.
+- **Defecto hallado por las pruebas y corregido:** al lanzar el error de credenciales dentro de la transacción, esta se deshacía; los intentos fallidos no se contaban y el bloqueo no funcionaba. Ahora el error se lanza tras confirmar.
+- PostgreSQL 16 local: bloqueo, separación de funciones y restauración PG→PG y PG→SQLite idénticos; los id siguen tras restaurar.
+- **Restauración con los datos reales de Neon** (2.451 días, 48 ubicaciones, 1 auditoría, 4 usuarios) en PostgreSQL y SQLite vacíos: tablas idénticas por SHA-256, cadena de auditorías íntegra, productos y seguimiento idénticos (11,7 s).
+- **Reproducción del entrenamiento:** árbol y bosque del corte 3 idénticos byte a byte (mismo SHA-256) a `models/`; Ridge igual al modelo previo; MAE y RMSE diarios y MAE en plazo iguales en todos los decimales (por ejemplo, bosque 4,8704 y mean_28 en plazo 11,2550).
+- Interfaz en Chrome, copia local: acceso fallido y correcto; consulta sin controles de auditoría; auditor crea y cuenta pero no cierra; aprobador cierra con ajustes; verificación; usuarios y accesos. Se corrigió que la barra de usuario seguía visible tras cerrar sesión.
+
+**Limitaciones.**
+- No hay recuperación de contraseña por correo: la restablece quien administra con `auth.py clave`.
+- No hay doble factor.
+- El servidor no limita la tasa de peticiones por dirección IP: solo bloquea por cuenta.
+- Las contraseñas iniciales se entregaron por el chat: conviene cambiarlas tras la sustentación.
+- La cadena de huellas detecta alteraciones, pero no impide que quien controle la base la recalcule entera.
+
+**Siguiente paso.** Publicar la 0.3.0, verificar el acceso en Render y Vercel, y actualizar los informes de entrega, el guion y el ZIP.

@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "target": "target_sales_qty",
+  "unit": "units_sold_per_sku_day",
+  "features": [
+    "sku",
+    "target_day_of_week",
+    "target_month",
+    "target_is_weekend",
+    "sales_lag_1",
+    "sales_lag_7",
+    "sales_lag_14",
+    "sales_lag_28",
+    "sales_mean_7",
+    "sales_mean_28",
+    "sales_std_14",
+    "sales_nonzero_rate_28",
+    "days_since_last_sale"
+  ],
+  "numeric_features": [
+    "target_day_of_week",
+    "target_month",
+    "target_is_weekend",
+    "sales_lag_1",
+    "sales_lag_7",
+    "sales_lag_14",
+    "sales_lag_28",
+    "sales_mean_7",
+    "sales_mean_28",
+    "sales_std_14",
+    "sales_nonzero_rate_28",
+    "days_since_last_sale"
+  ],
+  "categorical_features": [
+    "sku"
+  ],
+  "identifier_columns": [
+    "target_date",
+    "feature_cutoff_date",
+    "partition"
+  ],
+  "excluded_predictors": [
+    "target_sales_qty",
+    "ending_stock_balance",
+    "user_id",
+    "historical_average_lead_time_days",
+    "lead_time_std_dev",
+    "min_stock",
+    "max_stock",
+    "reorder_point",
+    "unit_cost"
+  ],
+  "prediction_time": "end_of_day_before_target_date",
+  "source_timezone": "unknown; preserve source calendar; do_not_localize_to_UTC",
+  "data_origin": "synthetic_as_declared_in_DU",
+  "forecast_horizon_days": 30,
+  "one_step_evaluation": "earlier observed validation/test days may be used only if evaluating daily updates",
+  "fixed_origin_30_day_evaluation": "recursive lags use predictions after forecast_origin; never actual future sales",
+  "multi_horizon_training": "dataset_acumulado_7_15_30_dias.csv; fit separately for each horizon; label_end_date<=cutoff",
+  "split_by": "target_date common across all SKUs; cumulative labels remain wholly in partition",
+  "assumptions": [
+    "single warehouse declared in DU, not present in source",
+    "post-first-observation days without movements filled with zero conditional on complete logging",
+    "source timezone unspecified",
+    "no stockout demand correction without lost-sales observations",
+    "latest catalog and supplier aggregates lack historical availability dates and are not default predictors"
+  ],
+  "supported_use": "experimental forecasting of recorded sales; no claim of real-world business generalization",
+  "annual_seasonality": "not validated with 150 days; no annual lag or fitted yearly seasonality",
+  "outlier_policy": "preserve real recorded movements; no clipping or IQR imputation",
+  "timestamp_tie_policy": "sort by transaction_id only if resulting balance sequence reconciles; fail otherwise",
+  "preprocessing": "fit encoders/scalers only on training; unseen SKU handled explicitly; no backfill"
+}

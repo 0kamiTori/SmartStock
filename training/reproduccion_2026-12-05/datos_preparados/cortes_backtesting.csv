@@ -1,0 +1,4 @@
+fold,train_start,train_target_end,forecast_origin,validation_start,validation_end,horizon_days,rule
+1,2026-05-13,2026-07-11,2026-07-11,2026-07-12,2026-08-10,30,all_skus_same_dates; no_real_future_sales_in_recursive_forecasts; labels_end_lte_train_end
+2,2026-05-13,2026-07-26,2026-07-26,2026-07-27,2026-08-25,30,all_skus_same_dates; no_real_future_sales_in_recursive_forecasts; labels_end_lte_train_end
+3,2026-05-13,2026-08-10,2026-08-10,2026-08-11,2026-09-09,30,all_skus_same_dates; no_real_future_sales_in_recursive_forecasts; labels_end_lte_train_end

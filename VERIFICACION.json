@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "date": "2026-12-05",
   "environment": {
     "python": "3.12.16",
@@ -18,6 +18,10 @@
     },
     "tests_almacenes.py": {
       "tests": 14,
+      "result": "passed"
+    },
+    "tests_seguridad.py": {
+      "tests": 10,
       "result": "passed"
     }
   },
@@ -51,6 +55,16 @@
   "phase_10": "hybrid not apt; per-SKU k and lead+review formula failed confirmation; app unchanged by phase 10",
   "postgresql": {
     "engine": "PostgreSQL 16 local (pgserver)",
-    "result": "pronósticos, seguimiento, almacenes, auditorías, ajustes y cadena de huellas idénticos a SQLite"
+    "result": "pronósticos, seguimiento, almacenes, auditorías, ajustes y cadena de huellas idénticos a SQLite; autenticación, bloqueo, separación de funciones y respaldo/restauración PG→PG y PG→SQLite idénticos"
+  },
+  "reproduccion_entrenamiento": {
+    "fecha": "2026-12-05",
+    "carpeta": "training/reproduccion_2026-12-05",
+    "resultado": "modelos del corte 3 idénticos byte a byte (mismo SHA-256) y métricas publicadas idénticas"
+  },
+  "restauracion_neon": {
+    "fecha": "2026-12-05",
+    "evidencia": "docs/evidencias/prueba_restauracion_2026-12-05.json",
+    "resultado": "respaldo real de Neon restaurado en PostgreSQL y SQLite vacíos: tablas, cadena de auditorías, productos y seguimiento idénticos"
   }
 }
