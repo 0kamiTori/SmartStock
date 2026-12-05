@@ -8,11 +8,11 @@ Este plan organiza el estudio en temas comunes (los tres deben dominarlos) y en 
 
 | Tema | Qué deben poder explicar | Dónde estudiarlo |
 |---|---|---|
-| Alcance | Qué hace y qué no hace la app; por qué los datos son sintéticos | `README.md`, informe 03 |
-| Flujo completo | Datos → variables → modelo → consumo en plazo → pedido sugerido → revisión humana | Informe 03, sección 2 |
-| Resultado principal | Por qué se recomienda el promedio de 28 días aunque el bosque tenga menor error diario | Informe 01, sección 6 |
-| Fórmula del pedido | `consumo en plazo + 1,25 × stock de seguridad − stock − recepciones pendientes` | Informe 04, sección 6 |
-| Limitaciones | Datos sintéticos, beneficio no medido, seguridad no de producción | Informe 03, sección 7 |
+| Alcance | Qué hace y qué no hace la app; por qué los datos son sintéticos | `README.md`, informe 01 (sección 8) |
+| Flujo completo | Datos → variables → modelo → consumo en plazo → pedido sugerido → revisión humana | Informe 06, sección 2 |
+| Resultado principal | Por qué se recomienda el promedio de 28 días aunque el bosque tenga menor error diario | Informe 04, sección 6 |
+| Fórmula del pedido | `consumo en plazo + 1,25 × stock de seguridad − stock − recepciones pendientes` | Informe 07, sección 6 |
+| Limitaciones | Datos sintéticos, beneficio no medido, seguridad no de producción | Informe 06, sección 7 |
 | Uso de la app | Saber hacer la demostración completa con los tres roles | `docs/GUION_SUSTENTACION.md` |
 
 **Ejercicio:** cada integrante explica en 1 minuto, sin mirar, el flujo completo y el resultado principal.
@@ -28,7 +28,7 @@ Este plan organiza el estudio en temas comunes (los tres deben dominarlos) y en 
 - **Datos sintéticos:** para qué sirven (probar el procedimiento) y para qué no (medir un beneficio real).
 - **Ética y honestidad de los resultados:** no afirmar lo que no se midió.
 
-**Archivos:** `CRISP_DM.md` (secciones 1–3), informe 02 (sección 2), `data/catalogo_parametros.csv`, `data/lead_times.json`.
+**Archivos:** informes 01, 02 y 03 (fases 1 a 3 de CRISP-DM), `CRISP_DM.md` (secciones 1–3), `data/catalogo_parametros.csv`, `data/lead_times.json`.
 
 **Preguntas para practicar:** 1–7, 10, 32 y 44 de S2.
 
@@ -46,7 +46,7 @@ Este plan organiza el estudio en temas comunes (los tres deben dominarlos) y en 
 - **Simulación de inventario:** réplicas, escenarios y semillas; cómo se eligió el 1,25.
 - **Reproducibilidad:** qué significa "idéntico byte a byte" y por qué importa.
 
-**Archivos:** informes 01 y 02 completos, `training/entrenar_experimento_03.py`, `training/reproduccion_2026-12-05/resultado_comparacion.json`, `data/metrics.json`, `tests_consistencia.py`.
+**Archivos:** informes 04 y 05 completos, `training/entrenar_experimento_03.py`, `training/reproduccion_2026-12-05/resultado_comparacion.json`, `data/metrics.json`, `tests_consistencia.py`.
 
 **Preguntas para practicar:** 8, 9, 12–23 y 42 de S2.
 
@@ -70,7 +70,7 @@ Este plan organiza el estudio en temas comunes (los tres deben dominarlos) y en 
 - **Respaldo y restauración:** por qué un respaldo no vale si no se prueba la restauración; RPO/RTO a nivel conceptual; restauración a un instante pasado en Neon.
 - **Pruebas:** unitarias, de integración, HTTP, de regresión y de paridad; qué cubre cada una de las 4 suites.
 
-**Archivos:** informes 04, 05 y 06; `app.py`, `auth.py`, `almacenes.py`, `respaldo.py`; `API.md`; `DESPLIEGUE.md`; `tests_seguridad.py`; `docs/evidencias/`.
+**Archivos:** informes 07, 08 y 09; `app.py`, `auth.py`, `almacenes.py`, `respaldo.py`; `API.md`; `DESPLIEGUE.md`; `tests_seguridad.py`; `docs/evidencias/`.
 
 **Preguntas para practicar:** 11, 24–31, 33–41 y 43 de S2.
 

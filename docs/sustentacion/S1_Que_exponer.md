@@ -12,18 +12,18 @@ Una frase que los tres deben poder decir de memoria:
 
 | # | Contenido | Quién | Evidencia que se puede mostrar |
 |---:|---|---|---|
-| 1 | Problema, usuario (encargado de inventario) y alcance (qué sí y qué no) | Julian | `README.md`, informe 03 |
-| 2 | Metodologías: CRISP-DM para la IA y cascada para la app | Julian | `CRISP_DM.md`, informes 01–06 |
-| 3 | Negocio: 90 % por producto, pedidos cada 3–5 días, llegada el día del plazo | Julian | Informe 02, sección 2 |
-| 4 | Datos y preparación: 12 SKU, 150 días, variables sin fuga | Julian | Informe 01, sección 2 |
-| 5 | Modelos: promedio de 28 días, Ridge, árbol, bosque | John | Informe 01, sección 3 |
-| 6 | Resultado: el bosque gana día a día, pero el promedio gana en plazo | John | Informe 01, sección 6; tabla de validación en la app |
-| 7 | Evaluación con datos nuevos y política 1,25 | John | Informe 02, secciones 4.2–4.5 |
-| 8 | Reproducibilidad: modelos idénticos byte a byte | John | Informe 01, sección 10 |
-| 9 | Arquitectura y despliegue (Render, Vercel, Neon, GitHub) | Juan David | Informe 04, sección 3; informe 06, sección 2 |
+| 1 | Problema, usuario (encargado de inventario) y alcance (qué sí y qué no) | Julian | Informe 01, secciones 2–3 y 8 |
+| 2 | Metodologías: CRISP-DM para la IA y cascada para la app | Julian | `CRISP_DM.md`, informes 01–09 |
+| 3 | Negocio: 90 % por producto, pedidos cada 3–5 días, llegada el día del plazo | Julian | Informe 01, secciones 5–6 |
+| 4 | Datos y preparación: 12 SKU, 150 días, variables sin fuga | Julian | Informes 02 y 03 |
+| 5 | Modelos: promedio de 28 días, Ridge, árbol, bosque | John | Informe 04, sección 3 |
+| 6 | Resultado: el bosque gana día a día, pero el promedio gana en plazo | John | Informe 04, sección 6; tabla de validación en la app |
+| 7 | Evaluación con datos nuevos y política 1,25 | John | Informe 05, secciones 4.2–4.5 |
+| 8 | Reproducibilidad: modelos idénticos byte a byte | John | Informe 04, sección 10 |
+| 9 | Arquitectura y despliegue (Render, Vercel, Neon, GitHub) | Juan David | Informe 07, sección 3; informe 09, sección 2 |
 | 10 | **Demostración**: acceso → pronóstico → seguimiento → auditoría con roles → verificación → respaldo | Juan David | App en vivo; `docs/capturas/` |
-| 11 | Pruebas: 43/43 y el defecto real encontrado | Juan David | Informe 05 |
-| 12 | Conclusiones, limitaciones y siguiente paso | Julian | Informe 03, secciones 5–7 |
+| 11 | Pruebas: 43/43 y el defecto real encontrado | Juan David | Informe 08 |
+| 12 | Conclusiones, limitaciones y siguiente paso | Julian | Informe 06, secciones 5–7 |
 
 ## 3. Cifras que hay que saber sin mirar
 
@@ -73,7 +73,7 @@ Una frase que los tres deben poder decir de memoria:
 | Presentación (29 diapositivas, con notas por presentador) | `docs/SmartStock_AI_Presentacion_v0.3.0.pptx` |
 | Preguntas probables con respuesta | `docs/sustentacion/S2_Preguntas_probables_del_profesor.md` |
 | Temas de estudio | `docs/sustentacion/S3_Que_estudiar.md` |
-| Informes CRISP-DM (01–03) y cascada (04–06) | `docs/entrega/` (.md y .docx) |
+| Informes CRISP-DM (01–06) y cascada (07–09) | `docs/entrega/` (.md y .docx) |
 | Capturas de la app | `docs/capturas/` |
 | Evidencia de la restauración | `docs/evidencias/prueba_restauracion_2026-12-05.json` |
 | Registro de cambios | `INFORME_CAMBIOS.md`, `CAMBIOS.md` |

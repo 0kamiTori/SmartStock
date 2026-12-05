@@ -68,12 +68,15 @@ En `docs/entrega/`, en Word (.docx) y con su fuente en Markdown (.md):
 
 | Informe | Archivo |
 |---|---|
-| CRISP-DM fase 4 · Modelado | `01_CRISP-DM_Fase4_Modelado` |
-| CRISP-DM fase 5 · Evaluación | `02_CRISP-DM_Fase5_Evaluacion` |
-| CRISP-DM fase 6 · Despliegue | `03_CRISP-DM_Fase6_Despliegue` |
-| Cascada fase 3 · Desarrollo | `04_Cascada_Fase3_Desarrollo` |
-| Cascada fase 4 · Pruebas | `05_Cascada_Fase4_Pruebas` |
-| Cascada fase 5 · Despliegue | `06_Cascada_Fase5_Despliegue` |
+| CRISP-DM fase 1 · Comprensión del negocio | `01_CRISP-DM_Fase1_Comprension_del_Negocio` |
+| CRISP-DM fase 2 · Comprensión de los datos | `02_CRISP-DM_Fase2_Comprension_de_los_Datos` |
+| CRISP-DM fase 3 · Preparación de los datos | `03_CRISP-DM_Fase3_Preparacion_de_los_Datos` |
+| CRISP-DM fase 4 · Modelado | `04_CRISP-DM_Fase4_Modelado` |
+| CRISP-DM fase 5 · Evaluación | `05_CRISP-DM_Fase5_Evaluacion` |
+| CRISP-DM fase 6 · Despliegue | `06_CRISP-DM_Fase6_Despliegue` |
+| Cascada fase 3 · Desarrollo | `07_Cascada_Fase3_Desarrollo` |
+| Cascada fase 4 · Pruebas | `08_Cascada_Fase4_Pruebas` |
+| Cascada fase 5 · Despliegue | `09_Cascada_Fase5_Despliegue` |
 
 ## Despliegue en la nube
 

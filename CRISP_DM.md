@@ -10,15 +10,21 @@ Salida: README, alcance vigente y reglas de la aplicación. Cierre del negocio: 
 Acordado con el usuario (04/12/2026): objetivo de 90 % de tasa de servicio (unidades vendidas / demandadas) **en cada producto**; pedidos al proveedor cada 3 a 5 días; el pedido llega el día del plazo. Sigue sin acordarse el costo de faltantes/excedentes; se sustituye por la curva servicio-inventario (fase 7) y el objetivo de servicio.
 Ampliación de alcance (05/12/2026, pedida por el usuario): además de pronóstico y reposición, control de inventario por almacén con auditorías por conteo cíclico sobre almacenes ficticios (versión 0.2.0). No es modelado: no cambia los datos de entrenamiento, los modelos ni su evaluación. Siguen excluidos inspección visual, flotas y conductores.
 
+Informe completo de la fase 1: `docs/entrega/01_CRISP-DM_Fase1_Comprension_del_Negocio` (objetivos, interesados, supuestos, riesgos, criterios de éxito, plan y alcance).
+
 ## 2. Comprensión de los datos
 Fuentes: 1.997 movimientos, catálogo de 12 SKU y parámetros de proveedores. Datos sintéticos, 150 días, del 13/05 al 09/10/2026. Las ventas registradas no identifican demanda perdida. Catálogo y plazos carecen de historial de disponibilidad, por lo que no son predictores de ventas.
 Actividad necesaria con datos reales: inventario de fuentes, propietarios y frecuencia; perfil de nulos, duplicados y cambios de unidad; conciliación de movimientos/saldos; confirmar calendario y bodega. La interfaz distingue la fecha del dato de la fecha del sistema.
 Salida: diccionario, perfil y registro de supuestos. Cierre: dueño del dato confirma integridad del registro y significado del cero.
 
+Informe completo de la fase 2: `docs/entrega/02_CRISP-DM_Fase2_Comprension_de_los_Datos` (fuentes, diccionario, perfil por SKU, patrón semanal, demanda intermitente y verificación de calidad, recalculados el 05/12/2026).
+
 ## 3. Preparación
 Se reutilizan las series existentes y los 1.455 ejemplos completos. Variables: rezagos de 1/7/14/28 días, medias 7/28, desviación 14, frecuencia de venta 28, tiempo sin venta y calendario, más SKU codificado. Solo se usa historia anterior al día objetivo.
 Las importaciones son atómicas: CSV con sku,date,sales_qty,ending_stock_balance; fechas consecutivas, cantidades finitas no negativas, claves sin duplicados, sin reescribir el pasado. No se imputa automáticamente un día ausente. Los modelos rechazan SKU desconocidos.
 Salida: datos versionados y huellas de historia. Cierre: pruebas de integridad y separación temporal aprobadas; documentar cada transformación.
+
+Informe completo de la fase 3: `docs/entrega/03_CRISP-DM_Fase3_Preparacion_de_los_Datos` (selección, limpieza, variables, de 1.800 filas a 1.455 ejemplos, partición temporal y prevención de fuga).
 
 ## 4. Modelado
 Se integran los modelos existentes: Ridge alpha10; CART profundidad5/hoja10; bosque80/profundidad7/hoja8/4variables/semilla42. Se mantiene mean28 como referencia. Los pesos activos corresponden al corte 10/08/2026 y no se modifican durante inferencia.

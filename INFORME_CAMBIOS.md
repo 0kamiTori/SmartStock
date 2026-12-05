@@ -621,3 +621,46 @@ Decisión según la regla:
 - Las 29 diapositivas se exportaron con PowerPoint y se revisaron visualmente. Se corrigieron los desbordes de texto de las diapositivas 22, 24, 26, 27 y 29.
 
 **Limitaciones.** Las cifras de las diapositivas 2 a 22 no se recalcularon: son las mismas de la 0.1.4, que no cambiaron.
+
+## Entrada 15 — 05/12/2026 — Informes de las fases 1, 2 y 3 de CRISP-DM
+
+**Problema.** La entrega solo tenía informes de las fases 4 a 6 de CRISP-DM. Las fases 1 a 3 estaban resumidas en unas pocas líneas de `CRISP_DM.md`.
+
+**Archivos afectados.**
+- Nuevos, en `docs/entrega/` (.md y .docx):
+  - `01_CRISP-DM_Fase1_Comprension_del_Negocio`
+  - `02_CRISP-DM_Fase2_Comprension_de_los_Datos`
+  - `03_CRISP-DM_Fase3_Preparacion_de_los_Datos`
+- Renombrados para mantener el orden de las fases (su contenido no cambia):
+  - 01→04 (Modelado), 02→05 (Evaluación), 03→06 (Despliegue);
+  - 04→07, 05→08 y 06→09 (Cascada).
+- Actualizados:
+  - `CRISP_DM.md`: enlaza los tres informes nuevos.
+  - `README.md`: tabla de informes.
+  - `docs/sustentacion/S1_Que_exponer` y `S3_Que_estudiar`: números de informe.
+
+**Solución.**
+- **Fase 1:** problema y pregunta de negocio, objetivos, interesados, recursos, supuestos (con los acordados el 04/12/2026), restricciones, riesgos y mitigaciones, criterios de éxito técnicos, plan y alcance.
+- **Fase 2:** fuentes, diccionario de columnas, catálogo de productos, perfil de ventas por SKU, patrón semanal, demanda intermitente y verificación de calidad.
+- **Fase 3:** selección y exclusión de variables, limpieza, construcción de las 24 columnas de entrada, el paso de 1.800 filas a 1.455 ejemplos, partición temporal, cortes, prevención de fuga, reglas de importación y artefactos.
+
+**Efecto esperado.** Las seis fases de CRISP-DM quedan documentadas con el mismo formato. No cambia el código, los modelos, los pesos, la política de reposición ni el alcance.
+
+**Pruebas ejecutadas y resultados medidos.**
+- Las cifras de la fase 2 se recalcularon el 05/12/2026 sobre `training/datos_preparados/serie_diaria_sku.csv`, `data/catalogo_parametros.csv` y `data/lead_times.json`:
+  - 1.800 filas y 1.997 transacciones;
+  - 0 duplicados y 0 negativos;
+  - 63 celdas nulas, todas en 9 días sin historia;
+  - 298 días rellenados con cero;
+  - stock mínimo de 29 unidades;
+  - días sin venta: 58 %, 74 % y 79 % en SKU-1006, SKU-1007 y SKU-1012;
+  - venta media por SKU de 20,16 unidades el sábado y 11,63 el martes.
+- Particiones verificadas: 735 ejemplos de entrenamiento y 360 de validación, en `train.csv` y `validation.csv`.
+- Los tres Word se exportaron a PDF (6, 5 y 5 páginas) y se revisaron visualmente.
+
+**Limitaciones.**
+- Son datos sintéticos.
+- El perfil describe la historia preparada, no fuentes reales.
+- Las notas de las diapositivas 24 y 25 de la presentación todavía citan los números de informe anteriores (04 y 05, ahora 07 y 08): el archivo estaba abierto en PowerPoint y no se pudo guardar.
+
+**Siguiente paso.** Con datos reales, repetir el perfil de la fase 2 y confirmar con el dueño del dato el significado de un día sin registros.

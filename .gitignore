@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 versiones_previas/runtime_antes_demo/
 .env
+~$*
